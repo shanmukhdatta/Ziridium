@@ -7,4 +7,4 @@
 - Keep original sources local; confirm rights before publishing non-MIT materials. Transcription and summary are provided for planning, not a substitute for original source.
 
 ## Git checkout setup
-Restore these local-only files from the original starter ZIP. If unavailable, obtain the supplied challenge PDF and original Sentinel archive from the organizers; copy the indicated documents from the extracted sandbox. Keep them unmodified. Preflight must record missing originals as blockers.
+Restore these local-only files from the original starter ZIP. If unavailable, obtain the supplied challenge PDF and original Sentinel archive from the organizers; copy the indicated documents from the extracted sandbox. Keep them unmodified. Preflight must record missing originals as blockers. Verify the extracted contract/code matches the archive, not just a copied snapshot. Do not publish agent tokens or local source files by default.

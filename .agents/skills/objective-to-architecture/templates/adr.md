@@ -1,22 +1,18 @@
-# ADR-OBJ-XX — Title
+# ADR-OBJ-XX-rN — Title
 
-Status: PROPOSED / APPROVED / BLOCKED / SUPERSEDED
-Date:
-Objective and official requirement anchors:
-Previous design/related ADRs:
+Status: APPROVED / SUPERSEDED (proposals live under research attempts)
+Date; objective; requirement anchors; reviewed attempt; prior revision:
 
-## Context and alternatives
+## Context and decision drivers
 
-## Selected decision: exact implementation to build
+## Alternatives and tradeoffs
 
-## Inputs, outputs, algorithm, component interfaces
+## Decision and intended behavior
 
-## Architecture delta, resource budget, integration and failure behavior
+## Interface, architecture delta and dependency revisions
 
-## Research evidence and what is actually adapted
+## Consequences, security limits, resource and failure behavior
 
-## Acceptance tests (not executed unless evidence linked)
+## Public test seams and planned acceptance evidence
 
-## Security limits, rejected options, blockers
-
-## Independent reviewer verdict, evidence and confidence
+## Research and independent review links

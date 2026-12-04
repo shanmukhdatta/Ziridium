@@ -1,5 +1,7 @@
 # Ziridium
 
+> Original project vision and candidate technologies, not the approved architecture. Refer to `PROBLEM_STATEMENT.md`, `PLAN.md`, `ARCHITECTURE.md` and the reviewed decision records for current requirements and accepted designs.
+
 **Ziridium** is an open-source inline security broker that sits between autonomous AI agents and their tools, built to answer the core challenge: *"Can this AI agent be trusted to perform this action on this resource right now and can you enforce, explain, and prove that decision?"* Our goal is to design and build this broker so that it verifies agent identity, detects prompt injection and data exfiltration in real time, enforces graded and explainable trust decisions before execution, and records a tamper-evident forensic audit trail without disrupting legitimate enterprise workflows.
 
 To build this, we first need to define a complete enterprise threat model mapped to a recognized taxonomy (OWASP Top 10 for LLM Applications, OWASP Agentic AI threats, or MITRE ATLAS) alongside a human-readable per-agent least-privilege policy—written in YAML, Rego/OPA, or Cedar—covering all five Acme Global agents. We then need to build the inline enforcement point as a containerized MCP proxy following the Sentinel Sandbox broker contract (running on CPU only, with no internet access, and configured via environment variables) that verifies dynamic agent identity tokens, supports runtime policy updates without restarting, and defines justified per-tool fail-open or fail-closed behavior.

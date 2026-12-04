@@ -1,68 +1,50 @@
 ---
 name: objective-to-architecture
-description: Convert a source-grounded project problem statement and numbered objectives into a reviewed, coherent implementation plan using independent research, architecture integration, verification and persistent checkpoints. Use for objective-by-objective planning, not application implementation.
+description: Research and integrate project objectives into a verified architecture and implementation plan. Use when asked to plan, research, review or resume the objective-by-objective design loop; not for coding features.
 ---
 
 # Objective to architecture
 
-## Mission
+**Goal:** finish one coherent, evidence-backed design that an implementer can build from, with all required objectives reviewed or explicitly blocked. Work the dependency frontier, not a checklist of independent architectures. Only the orchestrator publishes canonical state. No application code in this phase.
 
-Run the repeatable research-to-design loop for every objective in a repository. The main agent orchestrates; subagents investigate and challenge. Research can be parallel; canonical integration is sequential. The objective registry, plan, architecture and progress are repository state, not conversational memory. Read project `AGENTS.md` and source documents first. For Ziridium, the unmodified official Sentinel contract is mandatory. The skill must not write application code or launch implementation.
+## 1. Preflight
 
-## Inputs and preflight
+Read `AGENTS.md`, `OBJECTIVES.md`, `PROGRESS.md`, `PROBLEM_STATEMENT.md`, `PLAN.md`, `ARCHITECTURE.md` and `GLOSSARY.md` if present. Follow [execution protocol](references/execution-protocol.md) for source restoration, capabilities, dependency frontier, recovery, decision authority and budgets. Inspect actual required source files and record exact version/locations. Use fresh native subagents if supported. Verify actual web access; do not substitute memory for source research.
 
-1. Locate project root and verify `PROBLEM_STATEMENT.md`, `OBJECTIVES.md`, `PLAN.md`, `ARCHITECTURE.md`, `PROGRESS.md`; locate source originals and references. Check status vocabulary, IDs, existing ADRs and conflicts. Do not invent missing source content. For Ziridium read original PDF, detailed statement, broker/audit contracts, metrics, runner interface, relevant catalogues. Do not query admin or hidden evaluations. Source discrepancies -> blocker.
-2. Inspect actual available subagent tools and web access; use native subagents only if supported. Do not pretend to spawn one. If absent, do separate explicit research passes, mark independence gate unmet; do not claim fully independently approved results. If web unavailable, record which claims could not be verified and block affected research. Do not silently substitute memories or snippets for papers.
-3. Identify mandatory constraints, threat model skeleton, boundary interfaces, dependency links and cross-cutting blockers before research. Review existing seed decisions without treating them as final or discarding user choices. Work in objective ID order for integration unless a prerequisite requires earlier design; resolve cycles with provisional interfaces and later validation. Preserve order and record deviations. Do not wait on a blocked objective if independent work is available.
-4. Read `references/research-protocol.md`, `references/architecture-protocol.md`, `references/verification-protocol.md`, and `references/documentation-schema.md`. Use templates under `templates/`.
+**Done when:** `research/PREFLIGHT.md` records verified sources, contract constraints, boundary/threat skeleton, capabilities and blockers, and the existing ledger passes the structural validator (if supplied by the project). If mandatory sources are missing, mark the affected work blocked; continue only genuinely independent work. No claim of independent review if native separation is unavailable.
 
-## Main loop (one objective at a time)
+## 2. Select one eligible objective
 
-```
-preflight()
-while eligible objectives remain and execution budget permits:
-    recover/checkpoint state
-    select next PENDING/PENDING_REVIEW/NEEDS_REVIEW objective
-    mark IN_PROGRESS and record attempt
-    requirements = extract official requirement + actual interface + dependencies
-    choose 1–3 independent research workstreams by complexity
-    launch native researchers in parallel where possible; collect reports
-    verify citations, licensing, constraints and candidate comparison
-    synthesize one recommended design with alternatives and uncertainty
-    request architecture agent to propose an incremental integration delta
-    request independent reviewer to challenge requirements, security, fit, tests
-    if rejected: revise within budget (2 revisions after first proposal)
-    if material blocker unresolved: persist BLOCKED, evidence, next action
-    else if all gates pass: persist ADR + plan + architecture + review; APPROVED
-    verify canonical files agree; checkpoint after each objective
-    continue independent objectives without waiting on blockers
-final independent whole-system review()
-```
+Read its registry row, existing seed (if any), relevant approved ADRs/interfaces and open blockers. Use dependency rules in the execution protocol; prefer ascending objective ID among eligible work. Write an objective-specific requirements brief with exact source anchors, visible inputs, expected outputs, hard dependencies, affected shared seams, negative cases and user-reserved decisions. Record a unique attempt before dispatch. An objective already approved against current evidence is not eligible.
 
-### 1. Requirements analysis
+**Done when:** the requirements brief identifies each mandatory obligation and its testable acceptance condition, or explicitly records the missing fact. No unsupported requirement is silently assumed.
 
-Write objective ID, exact task, official source location, required inputs/outputs, trust boundaries, data visibility, constraints, success and failure criteria. Separate mandatory scope, existing user decisions, inferred design needs and optional enhancements. Identify what previous objectives expose and what later objectives need. Research actual Sandbox contract, not imagined features. No need for extra ML if deterministic engineering suffices.
+## 3. Research independently
 
-### 2. Research
+Follow [research protocol](references/research-protocol.md). Assign 1 researcher for a straightforward objective, 2 for moderate design tradeoffs, 2–3 for critical security or complex ML objectives. Use independent fresh contexts, distinct questions and pointers to the same requirements. Do not feed one researcher's recommendation to another. Each returns one report; parallelize research when supported. Orchestrator verifies pivotal claims against original sources and compares simple baseline, candidate and rejected alternatives.
 
-Simple established engineering: one researcher. Medium: one or two. Hard/security-critical (injection, exfiltration, trust, cryptography, novel models): two or three independent angles. Provide each a concise isolated brief and source constraints, not another researcher's preferred answer. Compare standards, original papers, open-source code/models and established baselines. Verify paper title/date/venue/section, actual method, assumptions and limits; model/license/version; source code interface; empirical results and dataset context. Record source links, access dates, repo paths, citations and evidence. Only use public sources and authorized data. No fake papers or claims. If implementation feasibility needs an experiment, specify it as a test unless actually run and logged. Do not run arbitrary retrieved code. Use current sources when relevant, but prefer stable mature solutions when better suited.
+**Done when:** required reports exist, pivotal claims have verified evidence, alternatives have explicit feasibility/license/security comparisons, and every missing fact is a test obligation or blocker. Do not choose a model just because it is newer or a paper reports high accuracy.
 
-### 3. Synthesis and architecture
+## 4. Integrate the design
 
-Main agent chooses one coherent candidate, not a stack of every paper. Compare at least one simple baseline and plausible alternatives; justify selection against compatibility, security, latency, resource budget, maintenance, licenses and testability. Explicitly state which portions of each source can be adapted to the broker boundary and which cannot. Architecture subagent returns incremental change to component ownership, interfaces, lifecycle, data flow, trust boundaries, state, failure path and tests. It must consider all accepted designs and highlight conflicts, overlap and new dependencies. No concurrent edits of canonical files. Avoid separate services/models unless justified.
+Dispatch a fresh architecture agent with pointers to the requirements, research reports, current plan/architecture, glossary and relevant ADRs. Follow [architecture protocol](references/architecture-protocol.md). Main agent synthesizes exactly one recommended design with shared interfaces, policy/failure semantics, resource budget, externally observable acceptance tests and explicit limits. Resolve routine tradeoffs; reserve material user decisions for a decision-ready brief. Record the candidate and architecture delta before review. Prefer reuse and a narrow high-level test seam over speculative modules.
 
-### 4. Independent verification
+**Done when:** a concrete proposal and delta exist; every affected interface has an owner and contract, upstream/downstream effects and dependency revisions are named, and changes to earlier designs are explicit. No unapproved candidate appears as accepted architecture.
 
-Spawn a reviewer not responsible for proposing the solution; supply official sources, candidate, architecture delta and objective criteria. Review actual citations and contract, test negative cases, identify attack surfaces and failure paths. Return PASS, REVISE or BLOCK with evidence, not mere agreement. A material mismatch blocks approval. Main agent must assess review and may request revision, but may not override failed mandatory gates without resolving evidence. User-selected designs that conflict with mandatory contract must be reopened explicitly; recommend options and record unresolved human decisions. No silent downgrade, assumption that missing features are supported, or modification of evaluator.
+## 5. Independently verify
 
-### 5. Persist and continue
+Dispatch a fresh reviewer who did not author the candidate. Follow [verification protocol](references/verification-protocol.md). Supply pointers to the exact candidate/delta and source evidence, not a request for endorsement. Reviewer independently checks the primary sources, security, contract, failure semantics, license and acceptance tests. Record PASS, REVISE or BLOCK with evidence for every gate. A PASS is a design judgment, never a benchmark claim. Changed candidate or dependency revisions require new review.
 
-Orchestrator alone updates canonical docs. Stage all changes in memory/temp files or working tree, validate, replace with recoverable checkpoint; atomic file replacements are not a cross-file transaction, so update progress last and reconcile on recovery. Save independent reports even on failure; unique paths prevent write conflicts. Record ADR status, cited evidence, rejected options, exact intended build, acceptance tests, assumptions and limitations. Add versioned architecture delta. Update `PROGRESS.md` only after confirming all outputs exist. Use max three attempts per objective. Block and continue independent objectives if unresolved. Never edit prior ADR without supersession. If context/time/tool budget ends, leave accurate checkpoint and explicitly report incomplete, resume later; do not imply background work.
+**Done when:** the review names the exact attempt and verdict, all mandatory gates are evidenced PASS for approval, or concrete defects/blockers have been recorded. Revise at most twice after first proposal per cycle. No override of failed gates.
 
-## Final system verification and stopping rule
+## 6. Checkpoint and continue
 
-When no eligible objectives remain, commission independent whole-system review of requirement coverage, trust boundaries, schemas and policy precedence, lifecycle, runtime integration, model budget, failure modes, audit evidence, tests, licenses, unresolved dependencies and benchmark integrity. Reopen affected objectives on defects; do not endless-loop (one global repair pass, then report remaining issues). All 22 objective IDs must have ADR or explicit blocker and traceability. Set `DESIGN_READY_FOR_USER_REVIEW` only if all mandatory objectives approved and no required blockers; otherwise `DESIGN_COMPLETE_WITH_BLOCKERS` if all researched or blocked, or `DESIGN_INCOMPLETE` if pending work exists. User must explicitly approve before implementation. Report counts, sources checked, unresolved blockers, provisional decisions and next action.
+Follow [documentation schema](references/documentation-schema.md) and execution protocol. Save every attempt, including rejected work. For a PASS, publish reviewed plan section, architecture delta, decision record, gate manifest and glossary changes as applicable; update progress last. For a block, record evidence, owner, next action and dependencies; do not publish an approved design. Validate checkpoint, recover partial writes before resuming, and reopen downstream approvals whose dependency revision changed. Continue with another eligible objective while budget permits. Report real progress from repository state, not conversation memory.
 
-## Handoff (not part of this skill's execution)
+**Done when:** ledger, reports and canonical documents agree and validation passes; or an accurate incomplete checkpoint exists. Never count a partial write as completion.
 
-After user approves design: inspect installed Matt Pocock skills rather than assume exact names, use PRD and vertical-slice issue workflow, create dependency graph, human-review one end-to-end tracer bullet, then run bounded Ralph/AFK TDD if separately authorized. Implement one eligible vertical slice at a time or truly independent slices in isolated worktrees; run unit, integration, regression and security tests, inspect actual outcomes, independently review, commit only on pass. No test deletion, security weakening, false completion, or automatic push. Use official replay, live, audit and Bronze proofs after integration. The skill is an instruction workflow, not an external scheduler or guarantee of uninterrupted autonomy.
+## 7. Final review and stop
+
+When no objective is eligible, use the verification protocol for a fresh whole-system review and the documentation schema for the final evidence record. Resolve correctable cross-objective defects in at most one global repair pass; report remaining blockers. The full goal is covered only when all required objectives and submission requirements are mapped to verified design evidence and tests, every hard dependency is resolved, and final review passes. If tools/budget end, preserve a resumable checkpoint instead of simulating completion.
+
+Return counts, approved decisions, remaining blockers, source/contract limitations, proposed test seams and next action. Use the overall status rules in the execution protocol. Stop before application implementation. The user must approve the consolidated design and test seams before the implementation phase (inspect installed downstream skills and use `to-spec` / `to-tickets` or their available equivalents). This is a portable instruction workflow, not a deterministic scheduler or guarantee of uninterrupted execution.

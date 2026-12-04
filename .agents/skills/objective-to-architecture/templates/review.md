@@ -1,19 +1,21 @@
-# Independent review — OBJ-XX / attempt
+# Independent review — OBJ-XX / attempt-NNN
 
-Reviewer:
-Candidate and sources checked:
+Reviewer role and actual dispatch/run reference:
+Reviewed synthesis and delta paths/hashes:
+Dependencies/revisions and preflight facts checked:
 
-| Gate | PASS / FAIL / UNKNOWN | Evidence | Required change |
+| Gate key | PASS / FAIL / UNKNOWN | Primary evidence and counterexample | Required change |
 |---|---|---|---|
-| Requirement traceability | | | |
-| Unmodified contract compatibility | | | |
-| Security and error handling | | | |
-| Resource/offline fit | | | |
-| Research and license | | | |
-| Architectural coherence | | | |
-| Acceptance and regression tests | | | |
-| Audit and evaluation integrity | | | |
+| requirements | | | |
+| contract | | | |
+| security | | | |
+| resource_fit | | | |
+| research_license | | | |
+| coherence | | | |
+| acceptance_tests | | | |
+| audit_integrity | | | |
 
 Verdict: PASS / REVISE / BLOCK
-Blocking issues and next action:
-Residual limitations and planned verification:
+Affected prior decisions and stale reviews:
+Blocking issues, owner and next action:
+Residual limits and unexecuted tests:

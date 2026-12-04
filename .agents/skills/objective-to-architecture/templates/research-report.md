@@ -1,20 +1,21 @@
-# Research report — OBJ-XX / workstream / attempt
+# Research report — OBJ-XX / workstream / attempt-NNN
 
-- Researcher role:
-- Objective and source anchors:
-- Actual boundary/constraints:
-- Research question:
+Researcher role and actual dispatch reference:
+Requirements brief path and research question:
+Constraints and actual boundary:
 
-| Claim | Primary source URL/version | Section/code path | Evidence and caveat |
+| Claim | Original source URL/version/access date | Section/page/code path | Directly checked / reported / inferred; limitation |
 |---|---|---|---|
 | | | | |
 
-## Candidate methods and baseline
+## Simple baseline and candidates
 
-| Method | Security | Compatibility | Licensing | CPU/memory/latency | Testability | Limits |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+| Method | Security | Contract fit | Code/weight license | CPU/RAM/latency evidence | Testability/limits |
+|---|---|---|---|---|---|
+| | | | | | |
 
 ## What to adapt / what not to adapt
 
-## Recommendation, uncertainty and tests needed
+## Recommendation, rejected options, uncertainty and tests needed
+
+## Sources not accessible / contradictory evidence

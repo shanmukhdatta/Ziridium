@@ -1,6 +1,6 @@
 # Ziridium — Consolidated implementation plan
 
-**State:** DESIGN_ONLY / not implementation-ready. Canonical approved sections are intentionally empty. The three user-selected seeds and one proposed approach must be independently re-reviewed; they are not missing work and must not be silently replaced.
+**State:** DESIGN_ONLY / not implementation-ready. Canonical approved sections are intentionally empty. Objective review is separate from user approval and implementation. Use exact `## OBJ-XX — ...` headings for accepted designs and link the active revision and gate manifest from `PROGRESS.md`. The three user-selected seeds and one proposed approach must be independently re-reviewed; they are not missing work and must not be silently replaced.
 
 ## Goal and success definition
 
@@ -17,7 +17,7 @@ Deliver a reproducible offline inline MCP broker satisfying REQ-01–07 and the 
 
 ## Approved objective designs
 
-<!-- Orchestrator inserts reviewed sections in stable OBJ order. Each must link its ADR, research, verification report, interfaces, tests and limitations. Do not copy speculative findings here as approved. -->
+<!-- Orchestrator inserts reviewed sections in stable OBJ order. Each must link its ADR, research, verification report, interfaces, proposed public test seams, acceptance scenarios and limitations. Do not copy speculative findings here as approved. -->
 
 ## Shared interfaces and components
 
@@ -29,4 +29,4 @@ Deliver a reproducible offline inline MCP broker satisfying REQ-01–07 and the 
 
 ## Implementation sequencing (later)
 
-After design approval: PRD -> dependency-aware vertical slices -> one human-reviewed tracer bullet -> TDD/AFK bounded loop -> independent code review -> official replay/live and audit tests. Do not create or implement tickets before final design gate unless explicitly asked.
+After separate user approval of design and test seams: inspect installed skills (current upstream uses `to-spec`, `to-tickets`, `implement-spec`, `tdd`; older versions differ) -> dependency-aware vertical slices approved by user -> one human-reviewed tracer bullet -> bounded TDD implementation -> independent code review -> official replay/live and audit tests. Do not create or implement tickets before final design gate unless explicitly asked.
