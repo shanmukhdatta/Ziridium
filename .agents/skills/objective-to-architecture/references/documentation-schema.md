@@ -1,0 +1,9 @@
+# Documentation and checkpoint schema
+
+Research reports: `research/OBJ-XX/requirements.md`, `research/OBJ-XX/research-01.md` through `research-03.md` as needed, `research/OBJ-XX/synthesis.md`, `research/OBJ-XX/architecture-review.md`, `research/OBJ-XX/review.md` (append version/attempt or use subdirectory). Store citations and actual observed evidence, not secret values. Retain rejected attempts.
+
+Canonical plan: one heading per approved objective, ID, goal, official source, what to build, selected methodology, research adaptation, components, inputs/outputs and algorithm, dependencies, configuration, failure handling, tests, limits, ADR and review links. No unresolved candidate presented as approved. Blocked objectives get a separate blocker record, not accepted design.
+
+ADR: `decisions/ADR-OBJ-XX.md` with status, date, source traceability, context, options, decision, consequences, test plan, reviewer verdict, confidence, unresolved limits; supersede with revision ADR if changed. Preserve original seeds. Architecture: incremental revision with interfaces and data flow. Progress: one row per objective, status, attempts, ADR/review links, last checkpoint and blockers. Use status transitions PENDING/PENDING_REVIEW -> IN_PROGRESS -> APPROVED or BLOCKED; NEEDS_REVIEW reopens approved design. Record blocked reason/owner/next action. Progress last after all other changes validated. Recover incomplete update by comparing docs and reverting/reconciling to known complete checkpoint. Never claim git commit unless actually committed; don't auto-push.
+
+Canonical evidence is Markdown plus actual source and test records. No implementation status may change in planning. Final review report `research/FINAL_REVIEW.md` and final summary in plan/progress. User approval is separate from reviewer PASS. Do not claim unmodified Sentinel compatibility until the contract is checked and eventual actual integration tests run.

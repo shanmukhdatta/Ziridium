@@ -1,0 +1,21 @@
+# Keep supplied source snapshots and original evaluator local by default.
+/sources/original-problem-statement.pdf
+/sources/problem-statement-transcription.md
+/sources/sentinel/
+/sandbox/sentinel-sandbox-v1.1.zip
+/sandbox/sentinel-sandbox/
+# Runtime generated files and secrets
+.env
+.env.*
+!.env.example
+.sentinel/
+*.token
+*.secret
+*.pem
+*.key
+runs/
+audit.jsonl
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store

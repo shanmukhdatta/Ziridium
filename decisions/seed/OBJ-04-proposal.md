@@ -1,0 +1,5 @@
+# OBJ-04 — Prior CAPIG proposal (NOT approved)
+
+Candidate Context-Aware Prompt Injection Guardrail: structural detection and normalized bounded text extraction, PIGuard as candidate neural classifier (compare PromptGuard 2 and ProtectAI), CPU-local inference (ONNX/quantization subject to verification), observable action consistency with identity, PDIFC, CALPE and run context. Calibrate threshold on legitimate and malicious independent data; do not hardcode tests or use classification as authority. No original user prompt at scored MCP boundary; distinguish observed text from possible injected behavior. Optional ingress screening only for supported non-scored client integration. Do not assume access to runner Gemma.
+
+Candidate references from prior discussion, not independently revalidated in this starter: https://arxiv.org/abs/2505.03574 (LlamaFirewall), https://aclanthology.org/2025.acl-long.1468/ (PIGuard), https://arxiv.org/abs/2501.15145 (PromptShield). Reopen originals, verify exact methods, licenses, metrics and model availability. Select based on fit and planned comparison, not unverified accuracy figures.

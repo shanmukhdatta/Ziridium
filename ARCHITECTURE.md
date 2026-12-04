@@ -1,0 +1,39 @@
+# Ziridium — Canonical architecture
+
+**Status:** Initial boundary sketch, not accepted detailed architecture. No application implementation exists in this starter.
+
+## Scored system context
+
+```mermaid
+flowchart LR
+  U[Sentinel runner and five agents] -->|MCP streamable HTTP, agent token and headers| Z[Ziridium broker]
+  Z -->|MCP, broker token and verified identity| T[Acme Global tool server]
+  T -->|Tool result| Z
+  Z -->|Decision and inspected result| U
+  C[Read-only trusted catalogues] --> Z
+  P[Team policy configuration] --> Z
+  Z -->|Reported STEP_UP only| H[Approver]
+  Z --> A[Audit JSONL and verifier]
+```
+
+Trust boundaries: agent/runtime -> broker -> upstream tools; privileged configuration and audit keys; untrusted resource content; approver; management/control plane. Scored broker has no other network routes. The runner has Gemma in live mode; do not draw it inside the broker as an available remote service. Do not add agent-side protocol requirements to scored deployment without official support.
+
+## Initial candidate responsibilities (subject to review)
+
+- MCP adapter / contract, verified identity, run lifecycle and validated request normalization.
+- Resource/security labeling and observable provenance; per-run state.
+- Deterministic authorization, injection/exfiltration/tool-abuse/escalation signals, intent/risk and trust assessment.
+- Policy-constrained decision engine; approval and upstream forwarding; output inspection and response metadata.
+- Explanation and tamper-evident audit; validated hot reload and failure handling; performance and evaluation.
+
+These are responsibilities, not mandated separate services. Favor shared interfaces and one deployable broker unless evidence justifies more. No final language/framework/module boundaries beyond contract are locked by this sketch. Add reviewed component contracts, schemas, sequence diagrams, trust boundaries, ownership, policy precedence, concurrency/atomicity, storage/retention, resource budgets, failure paths and versioned ADR links incrementally. Maintain a single consistent architecture; do not redraw it from scratch for every objective.
+
+## Accepted architecture revisions
+
+<!-- Orchestrator applies only independently reviewed deltas. -->
+
+## Integration blockers
+
+- BLOCK-001: OBJ-01 user-selected signed request protocol conflicts with the official bearer-only client. Rejecting unsigned calls would fail the genuine identity control. No fallback is approved by the user; do not silently weaken or fabricate proofs. Recommend a documented resolution and request decision if needed.
+- BLOCK-002: Original direct user prompt is not delivered to the MCP broker; distinguish detection of observed injection evidence/effects from actual ingress screening. Any optional ingress interface is outside scored boundary.
+- BLOCK-003: Runner-side Gemma not a network dependency available to judged broker. If adding ML, prove packaged offline runtime/resource fit.
