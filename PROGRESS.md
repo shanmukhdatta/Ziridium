@@ -4,7 +4,7 @@ Mode: `DESIGN_ONLY`
 
 Overall: `NOT_STARTED` (0/22 independently approved; 3 prior user-selected seeds; 1 proposal).
 
-Last valid checkpoint: starter + workflow audit + skill style refactor + portable v3 evidence schema. Next: preflight, then lowest eligible objective.
+Last valid checkpoint: starter + workflow audit + skill style refactor + portable v3 evidence schema + external skill migration. Next: preflight, then lowest eligible objective.
 
 | ID | Status | Attempts | Revision | ADR | Gate | Reason / next action |
 |---|---|---:|---:|---|---|---|
@@ -43,7 +43,7 @@ Last valid checkpoint: starter + workflow audit + skill style refactor + portabl
 
 ## Status vocabulary
 
-`PENDING`, `PENDING_REVIEW`, `IN_PROGRESS`, `APPROVED`, `BLOCKED`, `NEEDS_REVIEW`. See [execution protocol](.agents/skills/objective-to-architecture/references/execution-protocol.md) for eligibility, revisions, attempts and overall states, and [documentation schema](.agents/skills/objective-to-architecture/references/documentation-schema.md) for required evidence. APPROVED is design-only. Blocked rows need evidence, owner and next action; independent work may continue. Do not mark a blocker resolved before evidence exists.
+`PENDING`, `PENDING_REVIEW`, `IN_PROGRESS`, `APPROVED`, `BLOCKED`, `NEEDS_REVIEW`. See [execution protocol](https://github.com/shanmukhdatta/dattu-skills/blob/4aec94828c0a9a99eb849e185317007f067f5824/skills/objective-to-architecture/references/execution-protocol.md) for eligibility, revisions, attempts and overall states, and [documentation schema](https://github.com/shanmukhdatta/dattu-skills/blob/4aec94828c0a9a99eb849e185317007f067f5824/skills/objective-to-architecture/references/documentation-schema.md) for required evidence. APPROVED is design-only. Blocked rows need evidence, owner and next action; independent work may continue. Do not mark a blocker resolved before evidence exists.
 
 ## Checkpoint journal
 
@@ -51,3 +51,4 @@ Last valid checkpoint: starter + workflow audit + skill style refactor + portabl
 - Workflow audit: ledger schema, independent evidence and recovery rules hardened. No objective research run or objective approved by this audit.
 - Style refactor: added output templates and streamlined stage-specific instructions; no objective attempt begun or approved.
 - Portable v3 migration: schema v2 config, project domain profile, checkpoint helper and regression validator added. All objectives remain at their original initial statuses; no objective approval or attempt fabricated.
+- Skill migration: external package pinned at 4aec94828c0a9a99eb849e185317007f067f5824; existing planning state and seeds retained. No objective attempt or approval added.

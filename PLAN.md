@@ -19,7 +19,7 @@ Read the [original design seeds](decisions/seed/) when those objectives are sele
 
 ## Approved objective designs
 
-<!-- Initially empty. For each accepted revision use the skill templates/plan-section.md; exact H2 heading and active links are checked by the validator. -->
+<!-- Initially empty. For each accepted revision use the installed objective-to-architecture skill's templates/plan-section.md; exact H2 heading and active links are checked by the validator. -->
 
 ## Cross-objective requirements and acceptance matrix
 

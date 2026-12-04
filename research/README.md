@@ -1,6 +1,6 @@
 # Research workspace
 
-Follow the [documentation schema](../.agents/skills/objective-to-architecture/references/documentation-schema.md). Write preflight and isolated per-attempt evidence using the linked templates. Preserve rejected reports; only the orchestrator accepts evidence.
+Follow the [documentation schema](https://github.com/shanmukhdatta/dattu-skills/blob/4aec94828c0a9a99eb849e185317007f067f5824/skills/objective-to-architecture/references/documentation-schema.md). Write preflight and isolated per-attempt evidence using the linked templates. Preserve rejected reports; only the orchestrator accepts evidence.
 
 - [WORKFLOW_AUDIT.md](WORKFLOW_AUDIT.md): historical static audit.
 - [SKILL_STYLE_REFACTOR.md](SKILL_STYLE_REFACTOR.md): subsequent skill/template audit.

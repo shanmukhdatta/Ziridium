@@ -21,3 +21,5 @@ __pycache__/
 .DS_Store
 .planning/
 
+# Local installation of external Dattu Skills package
+/.agents/skills/objective-to-architecture/

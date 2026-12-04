@@ -4,7 +4,7 @@
 
 This is the team's 22-objective decomposition, not organizer numbering. OBJ-01–15 retain the recovered order; OBJ-16–22 are reconstructed and provisional (BLOCK-004). Preserve stable IDs and check official coverage against REQ-01–07.
 
-Use each row as a design brief. Related-objective links are discovery hints, not blocking edges. Establish actual dependencies from the contract and shared interfaces using the [frontier rules](.agents/skills/objective-to-architecture/references/execution-protocol.md#frontier).
+Use each row as a design brief. Related-objective links are discovery hints, not blocking edges. Establish actual dependencies from the contract and shared interfaces using the [frontier rules](https://github.com/shanmukhdatta/dattu-skills/blob/4aec94828c0a9a99eb849e185317007f067f5824/skills/objective-to-architecture/references/execution-protocol.md#frontier).
 
 | ID | Objective | What to design | Requirements | Related objectives |
 |---|---|---|---|---|

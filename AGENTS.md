@@ -2,7 +2,7 @@
 
 Build a Zero Trust MCP security broker for the **unmodified** Sentinel Sandbox. Mode: **DESIGN_ONLY**.
 
-- **Plan / resume:** run [objective-to-architecture](.agents/skills/objective-to-architecture/SKILL.md). It owns workflow, dispatch, review and checkpoint rules.
+- **Plan / resume:** run [objective-to-architecture](https://github.com/shanmukhdatta/dattu-skills/blob/4aec94828c0a9a99eb849e185317007f067f5824/skills/objective-to-architecture/SKILL.md). Install the pinned package from Dattu Skills using README.md before running. Resolve scripts and templates relative to the installed skill directory, not the project root. Record the skill commit in preflight. Do not recreate a tracked duplicate.
 - **Project profile:** [PLANNING_CONFIG.json](PLANNING_CONFIG.json) configures the universal skill and [DOMAIN_PROFILE.md](docs/planning/DOMAIN_PROFILE.md) defines Sentinel-specific gates. Read both before preflight.
 - **Requirements:** [PROBLEM_STATEMENT.md](PROBLEM_STATEMENT.md) indexes authoritative sources. Restore and verify originals using [sources/README.md](sources/README.md). Actual contract/source outranks a summary.
 - **State:** [OBJECTIVES.md](OBJECTIVES.md) defines stable objective IDs; [PROGRESS.md](PROGRESS.md) records status. [PLAN.md](PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and accepted decision records define reviewed designs. Use [GLOSSARY.md](GLOSSARY.md) for domain terms.
