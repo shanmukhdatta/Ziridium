@@ -1,35 +1,21 @@
 # Whole-system design review
 
-Actual independent reviewer dispatch reference:
-Current objective revision map and source versions:
-Candidate architecture and plan paths:
+Reviewer ref: <actual fresh independent run>
+Verdict: <PASS or BLOCK; if unfinished record REVISE and keep DESIGN_INCOMPLETE>
+Revision map: <JSON approved objective to revision>
+Blocked map: <JSON blocked objective to block.json path>
+Global blockers: <JSON array of unresolved global blocker IDs>
+Coverage map: <JSON configured requirement ID to COVERED/BLOCKED/GAP>
+Evidence hashes: <JSON map of all final manifest files except this final review>
 
 ## Coverage
 
-| REQ ID / submission obligation | Objective(s) and accepted revision | Design/test evidence | Gap |
+| Requirement / objective | Accepted revision or blocker | Observable acceptance/evidence | Gap |
 |---|---|---|---|
-| REQ-01 | | | |
-| REQ-02 | | | |
-| REQ-03 | | | |
-| REQ-04 | | | |
-| REQ-05 | | | |
-| REQ-06 | | | |
-| REQ-07 | | | |
+| | | | |
 
-## Integrated system
+Every configured requirement and objective must be accounted for. Review integrated architecture, dependencies, domain gates, aggregate constraints, risks, source/license evidence and deployment. Include concrete counterexamples and public test seams.
 
-End-to-end request/effect/release/audit consistency; trust boundaries; decision precedence; identity and approval; shared interfaces; dependency validity; failure, privacy, aggregate resource budget, offline packaging, licenses and evaluation integrity. Record evidence, counterexamples and residual risks.
+## Outcome
 
-## Public test seams
-
-Proposed seams and observable acceptance behaviors for user approval before implementation. Distinguish planned tests from executed tests.
-
-## Verdict
-
-PASS / REVISE / BLOCK
-Approved / blocked / pending counts:
-Affected revisions and global repair needed:
-Required blockers and reserved decisions with options, owner and next action:
-Unexecuted feasibility and benchmark obligations:
-
-READY is possible only after independent PASS, current manifests and no required blocker. User approval is separate.
+Actual approved/blocked/pending counts, proposed repair, unresolved decisions, owners/next actions, unexecuted tests and limits. PASS only with no mandatory blockers. User approval is separate.

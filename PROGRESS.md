@@ -4,7 +4,7 @@ Mode: `DESIGN_ONLY`
 
 Overall: `NOT_STARTED` (0/22 independently approved; 3 prior user-selected seeds; 1 proposal).
 
-Last valid checkpoint: starter + workflow audit + skill style refactor. Next: preflight, then lowest eligible objective.
+Last valid checkpoint: starter + workflow audit + skill style refactor + portable v3 evidence schema. Next: preflight, then lowest eligible objective.
 
 | ID | Status | Attempts | Revision | ADR | Gate | Reason / next action |
 |---|---|---:|---:|---|---|---|
@@ -50,3 +50,4 @@ Last valid checkpoint: starter + workflow audit + skill style refactor. Next: pr
 - Starter: no broker implementation or benchmark; prior selected seeds preserved.
 - Workflow audit: ledger schema, independent evidence and recovery rules hardened. No objective research run or objective approved by this audit.
 - Style refactor: added output templates and streamlined stage-specific instructions; no objective attempt begun or approved.
+- Portable v3 migration: schema v2 config, project domain profile, checkpoint helper and regression validator added. All objectives remain at their original initial statuses; no objective approval or attempt fabricated.

@@ -3,6 +3,7 @@
 Build a Zero Trust MCP security broker for the **unmodified** Sentinel Sandbox. Mode: **DESIGN_ONLY**.
 
 - **Plan / resume:** run [objective-to-architecture](.agents/skills/objective-to-architecture/SKILL.md). It owns workflow, dispatch, review and checkpoint rules.
+- **Project profile:** [PLANNING_CONFIG.json](PLANNING_CONFIG.json) configures the universal skill and [DOMAIN_PROFILE.md](docs/planning/DOMAIN_PROFILE.md) defines Sentinel-specific gates. Read both before preflight.
 - **Requirements:** [PROBLEM_STATEMENT.md](PROBLEM_STATEMENT.md) indexes authoritative sources. Restore and verify originals using [sources/README.md](sources/README.md). Actual contract/source outranks a summary.
 - **State:** [OBJECTIVES.md](OBJECTIVES.md) defines stable objective IDs; [PROGRESS.md](PROGRESS.md) records status. [PLAN.md](PLAN.md), [ARCHITECTURE.md](ARCHITECTURE.md) and accepted decision records define reviewed designs. Use [GLOSSARY.md](GLOSSARY.md) for domain terms.
 - **Authority:** discover facts independently and decide routine tradeoffs. Preserve explicit user choices and prior seeds; reserve changes to them, mandatory constraints, security invariants, scope or material risks for the user. Follow the skill's authority rule.
@@ -10,4 +11,4 @@ Build a Zero Trust MCP security broker for the **unmodified** Sentinel Sandbox. 
 - **Ownership:** the orchestrator alone publishes canonical planning state. Subagents write isolated reports; preserve evidence and unrelated edits.
 - **Phase boundary:** planning and non-mutating feasibility checks are authorized. Implementation, evaluator changes, dependency installation, secret access, deployment, unattended builds and remote pushes need separate authorization. User approval follows the final design gate and proposed test seams.
 
-Claim only work actually performed; no fabricated sources, independence, test results or approvals.
+Use schema v2 evidence and staged publication; never retroactively bless stale evidence by rehashing it. Claim only work actually performed; no fabricated sources, independence, test results or approvals.

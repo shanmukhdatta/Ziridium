@@ -1,27 +1,17 @@
 # Architecture delta — OBJ-XX / attempt-NNN
 
-Actual architect dispatch reference:
-Synthesis and current architecture pointers:
-Hard dependency revisions and preflight fact anchors:
+Author ref: <actual architect run>
+Synthesis/current architecture pointers:
+Hard dependency revisions and preflight anchors:
 
-## Incremental change
-
-Responsibility added or reused; component/owner; reason for any new dependency. Scored versus optional boundary.
-
-| Interface / revision | Owner and consumers | Trusted inputs → outputs | Side effects, errors, unknown state |
+| Interface / revision | Owner and consumers | Trusted inputs → outputs | Effects, errors, unknown state |
 |---|---|---|---|
 | | | | |
 
-## Lifecycle and budget
+Incremental responsibility, reuse/new component tradeoff, operational versus optional boundary, lifecycle, ordering, concurrency, failure and resource budgets. Actual unavailable capabilities.
 
-Pre-call → authorization/decision → approval or upstream effect → response release → audit, as applicable. Include policy precedence, timeouts, concurrency, state, reload, privacy and resource allocations. Document unsupported capabilities.
-
-## Public test seams
-
-| Seam | Scenario | Independent expected result / observable effect |
+| Public test seam | Scenario | Independent expected observable result |
 |---|---|---|
 | | | |
 
-## Integration impact
-
-Existing decisions preserved; changed interfaces and affected prior approvals; proposed glossary changes; unresolved risks and blockers. Candidate delta only.
+Integration impact, changed assumptions, prior approvals to reopen, remaining risks. Candidate only.

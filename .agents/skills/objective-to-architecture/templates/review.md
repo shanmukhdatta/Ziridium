@@ -1,23 +1,24 @@
 # Independent review — OBJ-XX / attempt-NNN
 
-Actual reviewer dispatch reference (not a candidate author):
-Exact synthesis/delta paths and reviewed hashes:
-Hard dependency revisions and preflight anchors:
+Fill each machine-readable header exactly once (single-line JSON where indicated). Use actual refs, exact reviewed bytes and all configured gates. Placeholders are not valid evidence.
 
-| Gate key | PASS / FAIL / UNKNOWN | Primary evidence checked | Counterexample, result and required change |
+Reviewer ref: <actual fresh run>
+Author refs: <JSON array of actual distinct synthesis/architect/research author refs>
+Verdict: <PASS or REVISE or BLOCK>
+Gate verdicts: <JSON map of all configured gate keys to PASS/FAIL/UNKNOWN>
+Dependency revisions: <JSON map of hard objective IDs to revisions>
+Evidence hashes: <JSON map of all manifest files except this review.md>
+Synthesis SHA-256: <hash>
+Delta SHA-256: <hash>
+ADR SHA-256: <hash of exact candidate ADR bytes>
+Preflight SHA-256: <hash>
+Plan section SHA-256: <hash of exact candidate section>
+Architecture section SHA-256: <hash of exact candidate section>
+
+| Gate key | PASS / FAIL / UNKNOWN | Primary evidence | Counterexample, result, required change |
 |---|---|---|---|
-| requirements | | | |
-| contract | | | |
-| security | | | |
-| resource_fit | | | |
-| research_license | | | |
-| coherence | | | |
-| acceptance_tests | | | |
-| audit_integrity | | | |
+| | | | |
 
-Verdict: PASS / REVISE / BLOCK
-Affected earlier decisions:
-Blocker reason, owner and next action:
-Residual limits and unexecuted tests:
+## Review findings
 
-PASS only with all mandatory gates supported for this exact proposal and current dependencies. Do not award implementation credit.
+Changed assumptions and affected earlier decisions; corrective actions; blocker reason, owner and next action; residual limitations and unexecuted tests. All mandatory gates PASS only for the exact proposal. No fabricated independence.

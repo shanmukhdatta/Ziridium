@@ -1,23 +1,13 @@
 # Synthesis — OBJ-XX / attempt-NNN
 
-Requirements and research report pointers:
-Orchestrator:
-Decisive source claims independently reopened:
+Author ref: <actual orchestrator run>
+Requirements and report pointers:
+Pivotal primary sources independently reopened:
 
-## Candidate decision
+## Candidate
 
-What Ziridium should build, exact supported behavior, why this choice meets the objective, simple baseline and rejected alternatives. Specify what is adopted from each research source and what cannot transfer.
+What to build and why; mechanism, inputs/outputs, constraints and expected behavior. Compare simple baseline and alternatives against risk, compatibility, performance, licensing, maintenance and testability. State adaptation boundaries, verified facts versus assumptions, rejected alternatives.
 
-## Comparison
+## Decisions and verification
 
-| Option | Security/utility | Contract fit | Offline budget/license | Maintenance/testability | Disposition |
-|---|---|---|---|---|---|
-| | | | | | |
-
-## Design proposal
-
-Inputs, outputs, mechanism, failure behavior, dependencies and risks. Distinguish verified facts from selected defaults and untested assumptions.
-
-## Decisions and tests
-
-Routine decisions made; reserved decisions with options/recommendation/consequences; confidence and its basis; required feasibility and acceptance tests. Record unresolved blocker owner/next action if applicable.
+Delegated choices, reserved decisions (options/recommendation/consequences), confidence basis, unexecuted tests and blockers. Select one coherent methodology.

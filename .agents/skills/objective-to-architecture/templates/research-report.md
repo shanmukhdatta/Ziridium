@@ -1,23 +1,14 @@
 # Research — OBJ-XX / attempt-NNN / workstream
 
-Actual researcher dispatch reference:
-Requirements pointer and assigned question:
-Verified boundary and constraints:
+Author ref: <actual researcher run>
+Brief and assigned question:
 
-| Decisive claim | Original URL, version/date, access date | Section/page/code path | Observed / author-reported / inferred; caveat |
+| Decisive claim | Primary URL/version/access date | Section/page/code path | Observed/reported/inferred; caveat |
 |---|---|---|---|
 | | | | |
 
-## Candidates
+| Baseline / candidate | Fit, risk and limits | Resource and license evidence | Required test |
+|---|---|---|---|
+| | | | |
 
-| Baseline / candidate | Security and limits | Actual interface fit | Code and weight license | Offline CPU/RAM/latency evidence | Required test |
-|---|---|---|---|---|---|
-| | | | | | |
-
-## Adaptation
-
-Mechanisms to reuse; mechanisms that require unavailable capabilities; relevant adversarial and benign failure cases.
-
-## Recommendation
-
-Preferred option, rejected alternatives, missing/contradictory evidence, uncertainty and test obligations. No unmeasured results reported as Ziridium results.
+Recommendation, mechanisms to adapt/not adapt, contradictory or unavailable evidence, alternatives, uncertainty and verification obligations.

@@ -1,28 +1,19 @@
 # Independent verification
 
-Use a fresh reviewer who did not author the candidate. Provide exact candidate and delta pointers, dependencies, official source anchors and the [review template](../templates/review.md). Independently inspect primary sources; challenge the proposal with concrete counterexamples. Do not accept model agreement as evidence.
+Fresh reviewer, not a candidate author. Inspect the exact proposal, canonical section candidates, ADR candidate, source inputs, configured domain profile and research reports. Independently verify sources, challenge with counterexamples and report evidence. The actual run reference must be distinct from researcher, architect and synthesis author references; matching strings alone cannot prove real independence.
 
-## Mandatory gates
+## Core gates (every project)
 
-Record PASS / FAIL / UNKNOWN for each key below. Each needs checked primary evidence, counterexample, result and any corrective action.
-
-| Gate key | Check |
+| Gate | Check |
 |---|---|
-| requirements | Every objective obligation is traced to official sources, with mandatory vs inferred vs optional scope separated. |
-| contract | Unmodified wire interface, available fields, tool/catalogue mappings, identity control/probes, network routes, approvals, audit and execution metadata. No unsupported headers, task context or remote model dependencies. |
-| security | Threat assumptions, deterministic authority, least privilege, parser ambiguity, missing inputs, replay, concurrency, cross-run leakage, TOCTOU, stale policies, failures and secret handling. |
-| resource_fit | Offline packaging, CPU/RAM/startup and total deadline; no known incompatibility. Missing measurements become explicit acceptance tests, not fabricated results. |
-| research_license | Primary evidence, actual method/limits, baseline, exact code and weight license, artifact availability and applicability. |
-| coherence | Shared interface ownership and revisions, policy precedence, no duplicated mechanisms or silently changed user choices, affected prior reviews. |
-| acceptance_tests | Observable positive/negative cases, independent expected results, utility, fault injection, regression, reload and metrics. |
-| audit_integrity | Actual execution and explanation agree; no evaluation gaming or oracle misuse; audit scheme states modification, rehash and truncation limits. |
+| requirements | All obligations traced to sources; mandatory, inferred and optional scope separated. |
+| coherence | Shared interfaces, dependencies, invariant consistency and no silent changes to prior decisions. |
+| acceptance_tests | Observable positive/negative/failure tests, independently derived expected results, regression and relevant metrics. |
+| resource_fit | Feasible compute, budget, latency, deployment and dependency constraints. Unmeasured evidence is a planned test, not a result. |
+| research_license | Decisive source accuracy, baseline, applicability, licensing and artifacts as relevant. |
 
-For Ziridium, check the genuine identity control succeeds and missing/forged/cross-agent probes never execute; every approver call is reported STEP_UP; approval shares the 30-second outer deadline; post-execution withholding is not pre-execution BLOCK. Use actual source versions, not hardcoded public attacks.
-
-PASS requires all eight gates supported for this exact candidate and dependency revisions. REVISE specifies correctable defects. BLOCK states the missing evidence, contract capability or reserved decision. UNKNOWN on a mandatory design prerequisite cannot pass. A planned experiment can establish a test obligation but never counts as measured performance.
+Add every configured `domain_gates` key and apply its criteria from the project's review profile. All gates must PASS to approve. UNKNOWN mandatory prerequisites cannot pass. REVISE names correctable defects; BLOCK states missing evidence or reserved decision. Use [review template](../templates/review.md) with machine-readable headers, gate verdict map and evidence hashes matching the manifest. Hash exact candidate sections and all reviewed files before review; do not alter reviewed candidate bytes after PASS. The ADR candidate may remain a staged file until publication; use the exact final bytes in review. Review report itself is hashed in gate.json after it is returned. Do not self-award approval.
 
 ## Whole-system review
 
-When the frontier ends, dispatch a fresh reviewer using [final review template](../templates/final-review.md). Check every objective and REQ-01–07, submission obligations, end-to-end data/control flow, actual scored contract, trust boundaries, shared schema revisions, decision/approval/audit consistency, failure modes, aggregate resource budget, packaging, privacy/licenses, test seams and evaluation integrity. Recompute dependency validity. Reopen affected work; one bounded global repair pass. Final PASS requires no mandatory blockers and a current verified revision map.
-
-**Done:** review evidence identifies the exact reviewed versions, verdict, residual risks, unexecuted tests and remaining decisions. Independent design review is not implementation or benchmark approval.
+At frontier exhaustion perform a fresh independent final review even if blockers remain. Cover every registry objective and configured requirement ID, system-level architecture/data/control flow, interfaces, dependencies, domain gates, aggregate resource budget, failure modes, deployment, licenses and proposed public test seams. Review the prospective terminal ledger and exact canonical bytes, manifests and inputs. Report PASS only if all objectives approved, all configured requirements covered and no blockers; BLOCK if terminal with unresolved blockers. If repair/pending work remains, leave DESIGN_INCOMPLETE. One bounded global repair pass. Use [final review template](../templates/final-review.md); bind terminal ledger, revision map, blocker map and coverage evidence. No application implementation or test results implied.

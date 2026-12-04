@@ -1,7 +1,7 @@
 # Start or resume Ziridium planning
 
-Copy this invocation into Codex or Antigravity:
+Restore the original inputs from sources/README.md and sandbox/README.md. Open the repository in a native-agent harness and invoke:
 
-> Run the objective-to-architecture skill at `.agents/skills/objective-to-architecture/SKILL.md` for Ziridium. Start or resume from the last valid checkpoint. Work the complete objective frontier, including independent research, architecture integration, verification and validated checkpoints. Continue eligible work while budget permits. Report blockers and reserved decisions; stop before application implementation.
+> Run the objective-to-architecture skill at `.agents/skills/objective-to-architecture/SKILL.md` for Ziridium. Read AGENTS.md, PLANNING_CONFIG.json and docs/planning/DOMAIN_PROFILE.md. Recover any unfinished checkpoint; conduct a short native regression pilot before the full unattended loop. Then start or resume from the last valid checkpoint, working the eligible frontier with real independent agents and schema v2 evidence. Use the checkpoint helper for publication, preserve prior decisions and report unresolved blockers. Stop before implementation.
 
-The skill defines the execution details; `AGENTS.md` defines authority. No separate instruction prompt is required.
+See the skill for full instructions; no duplicated workflow prompt required.

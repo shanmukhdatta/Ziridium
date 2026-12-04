@@ -1,21 +1,20 @@
 ## OBJ-XX — Objective title
 
-Revision and approved ADR:
-Official requirement anchors:
-Independent review and gate paths:
+Revision, ADR and review/gate pointers:
+Requirement anchors:
 
 ### What to build
 
-Exact observable functionality and intended security property. Scope and unsupported cases.
+Exact observable behavior and scope.
 
 ### Implementation decisions
 
-Selected mechanism; relevant shared interface inputs/outputs; dependencies; configuration; lifecycle and failure behavior. Link reviewed synthesis and delta rather than repeat research.
+Mechanism, shared interfaces, dependencies, configuration, lifecycle and failures.
 
 ### Acceptance
 
-Public test seams, independently derived expected behavior, benign and adversarial cases, required resource/latency/evaluation measurements.
+Public seams, positive/negative cases, independently derived expected results, required resource/evaluation measurements.
 
 ### Limits and evidence
 
-Known limitations, planned vs executed tests, accepted decision and supporting research pointers.
+Known limits, planned versus executed tests and evidence pointers.

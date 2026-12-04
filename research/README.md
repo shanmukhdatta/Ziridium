@@ -5,4 +5,6 @@ Follow the [documentation schema](../.agents/skills/objective-to-architecture/re
 - [WORKFLOW_AUDIT.md](WORKFLOW_AUDIT.md): historical static audit.
 - [SKILL_STYLE_REFACTOR.md](SKILL_STYLE_REFACTOR.md): subsequent skill/template audit.
 
-Neither audit is an objective review. No approval is implied by an existing template or report filename.
+- [PORTABLE_SKILL_VALIDATION.md](PORTABLE_SKILL_VALIDATION.md): v3 repairs and actual structural regression results.
+
+None of these audits is an objective review. No approval is implied by an existing template or report filename.
