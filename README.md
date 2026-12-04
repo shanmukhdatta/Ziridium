@@ -1,19 +1,34 @@
-# Ziridium — planning starter
+# Ziridium — design workspace
 
-This is a planning-only repository starter with an objective orchestration skill, source restoration instructions and prior design seeds. No broker code is implemented. It can be merged into your existing repository without overwriting existing files blindly. Keep official materials local where redistribution is not established.
+Ziridium will be an inline Zero Trust MCP security broker for the original Sentinel Sandbox. This repository is currently **DESIGN_ONLY**; no broker implementation or official benchmark result is present.
 
-## Start
+## Run the planning skill
 
-1. Clone this repository. Restore the local-only source snapshots and original sandbox from the planning starter ZIP, or obtain the official files using `sources/README.md` and `sandbox/README.md`. Include hidden `.agents/` files. Do not alter the sandbox for scoring. The official originals are intentionally excluded from Git; preflight must stop or flag missing sources.
-2. Open the project directory in Codex CLI or Antigravity. Confirm the platform detects the workspace skill; inspect its available subagent and web tools. Skill discovery/invocation can differ by version. If automatic discovery fails, explicitly instruct the agent to read `.agents/skills/objective-to-architecture/SKILL.md` and references. No separate agent application is required.
-3. Give the single prompt in `START_PLANNING.md`. For Codex, `$objective-to-architecture` is the explicit invocation when available. For Antigravity, use the skill name or file reference. Do not request implementation at the same time.
-4. Review `PROGRESS.md` and `research/` as it runs. Run `python3 scripts/check_planning.py` to check ledger/evidence structure (not semantic correctness). Read `research/WORKFLOW_AUDIT.md` for the static workflow audit. If interrupted, use the same prompt with “resume from the last valid checkpoint.” It will attempt remaining objectives while tools and run budget permit; it is not a deterministic scheduler or background service.
-5. Read final plan, architecture, ADRs, final review and blockers. Only approve implementation when required blockers are resolved. Use installed Matt Pocock skills after separate approval; current upstream uses `to-spec`, `to-tickets`, `implement-spec` and `tdd`, but inspect your installed version. Confirm test seams and ticket breakdown before implementation.
+1. Restore the local-only official inputs using [source setup](sources/README.md) and [Sandbox setup](sandbox/README.md). They are intentionally not tracked by Git.
+2. Open the repository root in Codex CLI or Antigravity. Check workspace skill discovery, native subagents and web access. If automatic invocation is unavailable, explicitly point the agent at the skill file.
+3. Use the one prompt in [START_PLANNING.md](START_PLANNING.md). In Codex, `$objective-to-architecture` is the explicit invocation when supported.
+4. Inspect [PROGRESS.md](PROGRESS.md) and `research/`. Resume using the same prompt if interrupted. Check ledger/evidence structure with `python3 scripts/check_planning.py`.
+5. Review the final plan, architecture, independent review, proposed public test seams and unresolved decisions. Authorize implementation separately.
 
-## Documents
+## Where to look
 
-`AGENTS.md`: project instructions. `PROBLEM_STATEMENT.md`: official requirements index and source links. `OBJECTIVES.md`: 22 team objectives. `PLAN.md` and `ARCHITECTURE.md`: canonical design targets. `PROGRESS.md`: resumable status. `GLOSSARY.md`: shared domain vocabulary. `research/`: preflight, per-attempt research and verification reports. `scripts/check_planning.py`: structural checkpoint validator. `decisions/`: ADRs and read-only prior seeds. `issues/`: future vertical slices. `src/` and `tests/`: intentionally empty placeholders. `sources/`: original statement and Sandbox document snapshots. `sandbox/`: unmodified local evaluation environment. `.agents/skills/`: reusable orchestration skill.
+| Need | Document |
+|---|---|
+| Project rules | [AGENTS.md](AGENTS.md) |
+| Objective register | [OBJECTIVES.md](OBJECTIVES.md) |
+| Official requirements and constraints | [PROBLEM_STATEMENT.md](PROBLEM_STATEMENT.md) |
+| Orchestration recipe | [SKILL.md](.agents/skills/objective-to-architecture/SKILL.md) |
+| Stage protocols and output templates | [references/](.agents/skills/objective-to-architecture/references/) · [templates/](.agents/skills/objective-to-architecture/templates/) |
+| Current state and blockers | [PROGRESS.md](PROGRESS.md) |
+| Accepted behavior and system design | [PLAN.md](PLAN.md) · [ARCHITECTURE.md](ARCHITECTURE.md) |
+| Shared domain language | [GLOSSARY.md](GLOSSARY.md) |
+| Research, review and decisions | [research/](research/) · [decisions/](decisions/) |
+| Workflow audits | [original audit](research/WORKFLOW_AUDIT.md) · [style refactor](research/SKILL_STYLE_REFACTOR.md) |
 
-## Important review blockers
+The first three designs are user-selected seeds awaiting independent review. OBJ-04 is a candidate. See the ledger for the authentication, prompt visibility, ML feasibility, objective ordering and administrative-source blockers.
 
-The single enhanced authentication design (OBJ-01) requires proof the official bearer-only runner does not supply; the detailed problem statement explicitly states unmodified evaluation. No unsigned fallback was approved; do not silently change it. Resolve or block. Direct user prompts are not visible at the scored MCP boundary; Gemma on the runner is not broker-accessible by default. First three prior decisions are user-selected but require new independent review. OBJ-04 is only a proposal. OBJ-16–22 ordering is reconstructed and must be checked if the exact prior list is available. The official PDF and detailed bundled statement differ in competition format; confirm with the official portal. No official benchmark, native subagent orchestration or local platform skill installation has been tested by this starter.
+## After design approval
+
+Inspect installed Matt Pocock skills and configured tracker; current upstream uses `to-spec`, `to-tickets`, `implement-spec` and `tdd`. Agree public test seams and blocking edges; begin with a reviewed tracer bullet. Only then run authorized bounded implementation and actual Sentinel evaluation. See [issues/](issues/).
+
+The skill is an instruction workflow, not a deterministic scheduler. A structural validator PASS does not establish source truth, native reviewer independence or security. No local Codex/Antigravity workflow trial is claimed.

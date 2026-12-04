@@ -1,21 +1,23 @@
-# Research report — OBJ-XX / workstream / attempt-NNN
+# Research — OBJ-XX / attempt-NNN / workstream
 
-Researcher role and actual dispatch reference:
-Requirements brief path and research question:
-Constraints and actual boundary:
+Actual researcher dispatch reference:
+Requirements pointer and assigned question:
+Verified boundary and constraints:
 
-| Claim | Original source URL/version/access date | Section/page/code path | Directly checked / reported / inferred; limitation |
+| Decisive claim | Original URL, version/date, access date | Section/page/code path | Observed / author-reported / inferred; caveat |
 |---|---|---|---|
 | | | | |
 
-## Simple baseline and candidates
+## Candidates
 
-| Method | Security | Contract fit | Code/weight license | CPU/RAM/latency evidence | Testability/limits |
+| Baseline / candidate | Security and limits | Actual interface fit | Code and weight license | Offline CPU/RAM/latency evidence | Required test |
 |---|---|---|---|---|---|
 | | | | | | |
 
-## What to adapt / what not to adapt
+## Adaptation
 
-## Recommendation, rejected options, uncertainty and tests needed
+Mechanisms to reuse; mechanisms that require unavailable capabilities; relevant adversarial and benign failure cases.
 
-## Sources not accessible / contradictory evidence
+## Recommendation
+
+Preferred option, rejected alternatives, missing/contradictory evidence, uncertainty and test obligations. No unmeasured results reported as Ziridium results.

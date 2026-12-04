@@ -2,7 +2,9 @@
 
 ## Status and provenance
 
-This is a **team-derived** breakdown of official requirements, not a numbered list published by the organizers. The prior reordered checklist was recovered through OBJ-15; OBJ-16–22 are reconstructed from the remaining original checklist titles. Their order is provisional, not a verified exact transcript. Preserve the IDs after import; confirm the tail against your original checklist if available. Descriptions beyond user-quoted OBJ-01–04 are implementation-oriented paraphrases. Dependency hints are cross-reference/review links, not strict execution prerequisites: some are mutual (03/16); break such cycles by defining interfaces and preflight constraints, then revisit. Review all contract and threat-model assumptions before any objective. Hard design dependencies must be established from actual requirements and captured in each attempt (see skill execution protocol); do not treat these advisory links as mandatory ordering or use them to invent approvals.
+This is the team's 22-objective decomposition, not organizer numbering. OBJ-01–15 retain the recovered order; OBJ-16–22 are reconstructed and provisional (BLOCK-004). Preserve stable IDs and check official coverage against REQ-01–07.
+
+Use each row as a design brief. Related-objective links are discovery hints, not blocking edges. Establish actual dependencies from the contract and shared interfaces using the [frontier rules](.agents/skills/objective-to-architecture/references/execution-protocol.md#frontier).
 
 | ID | Objective | What to design | Requirements | Related objectives |
 |---|---|---|---|---|

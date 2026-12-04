@@ -1,10 +1,10 @@
 # Independent review — OBJ-XX / attempt-NNN
 
-Reviewer role and actual dispatch/run reference:
-Reviewed synthesis and delta paths/hashes:
-Dependencies/revisions and preflight facts checked:
+Actual reviewer dispatch reference (not a candidate author):
+Exact synthesis/delta paths and reviewed hashes:
+Hard dependency revisions and preflight anchors:
 
-| Gate key | PASS / FAIL / UNKNOWN | Primary evidence and counterexample | Required change |
+| Gate key | PASS / FAIL / UNKNOWN | Primary evidence checked | Counterexample, result and required change |
 |---|---|---|---|
 | requirements | | | |
 | contract | | | |
@@ -16,6 +16,8 @@ Dependencies/revisions and preflight facts checked:
 | audit_integrity | | | |
 
 Verdict: PASS / REVISE / BLOCK
-Affected prior decisions and stale reviews:
-Blocking issues, owner and next action:
+Affected earlier decisions:
+Blocker reason, owner and next action:
 Residual limits and unexecuted tests:
+
+PASS only with all mandatory gates supported for this exact proposal and current dependencies. Do not award implementation credit.

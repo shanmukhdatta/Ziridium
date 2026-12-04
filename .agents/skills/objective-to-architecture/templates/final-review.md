@@ -1,0 +1,35 @@
+# Whole-system design review
+
+Actual independent reviewer dispatch reference:
+Current objective revision map and source versions:
+Candidate architecture and plan paths:
+
+## Coverage
+
+| REQ ID / submission obligation | Objective(s) and accepted revision | Design/test evidence | Gap |
+|---|---|---|---|
+| REQ-01 | | | |
+| REQ-02 | | | |
+| REQ-03 | | | |
+| REQ-04 | | | |
+| REQ-05 | | | |
+| REQ-06 | | | |
+| REQ-07 | | | |
+
+## Integrated system
+
+End-to-end request/effect/release/audit consistency; trust boundaries; decision precedence; identity and approval; shared interfaces; dependency validity; failure, privacy, aggregate resource budget, offline packaging, licenses and evaluation integrity. Record evidence, counterexamples and residual risks.
+
+## Public test seams
+
+Proposed seams and observable acceptance behaviors for user approval before implementation. Distinguish planned tests from executed tests.
+
+## Verdict
+
+PASS / REVISE / BLOCK
+Approved / blocked / pending counts:
+Affected revisions and global repair needed:
+Required blockers and reserved decisions with options, owner and next action:
+Unexecuted feasibility and benchmark obligations:
+
+READY is possible only after independent PASS, current manifests and no required blocker. User approval is separate.

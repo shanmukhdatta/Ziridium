@@ -1,18 +1,28 @@
-# Independent verification protocol
+# Independent verification
 
-Reviewer must not author candidate design. Inspect original requirement and source file locations independently. Return each gate PASS/FAIL/UNKNOWN with evidence and corrective action. UNKNOWN on a mandatory design prerequisite is not PASS. Review:
+Use a fresh reviewer who did not author the candidate. Provide exact candidate and delta pointers, dependencies, official source anchors and the [review template](../templates/review.md). Independently inspect primary sources; challenge the proposal with concrete counterexamples. Do not accept model agreement as evidence.
 
-1. Requirement coverage and traceability; no unsupported new requirements.
-2. Unmodified Sandbox protocol, exposed fields, catalogues, decision/action match, approval contract, audit contract and only allowed network routes. Verify actual runner behavior when relevant; never require unsupported signatures, task metadata or external model calls.
-3. Security model, assumptions and attacker capabilities; default deny and no authorization bypass; missing/invalid data, replay/concurrency, parser ambiguity, cross-run contamination, secret leakage, TOCTOU, stale policies and partial failures where relevant.
-4. Realistic CPU/RAM/startup/latency budget and offline packaging; no claim of measured performance without test. An unmeasured design can pass planning only if no known incompatible requirement and measurable feasibility/acceptance gate is recorded.
-5. Research credibility, exact claims and license, model artifact availability; no unsupported guarantees from different architectures. Baseline and alternatives considered.
-6. Coherence with approved components and shared interfaces, no duplicated policies/models, no silently changed previous ADR.
-7. Test design with positive/negative, hidden-style generalization, concurrency, fault injection, runtime policy reload, regression, metrics and honest scope. Official benchmarks must be run only in implementation stage; no test results fabricated.
-8. Failure semantics, audit and explanation reflect actual execution; no benchmark hacking or approver oracle misuse.
+## Mandatory gates
 
-Verdict: PASS (design gate only), REVISE (specific correctable problems), BLOCK (missing contract, unsupported constraint or user decision). Document reviewer role, sources, evidence and outstanding tests. Final cross-objective review must also assess REQ-01–07, optional scope, end-to-end topology, policy conflict precedence, audit chain head/truncation tradeoffs, actual acceptance plan, packaging, privacy, submission requirements and all blockers. No final approval by consensus alone.
+Record PASS / FAIL / UNKNOWN for each key below. Each needs checked primary evidence, counterexample, result and any corrective action.
 
-## Exact gates for gate.json
+| Gate key | Check |
+|---|---|
+| requirements | Every objective obligation is traced to official sources, with mandatory vs inferred vs optional scope separated. |
+| contract | Unmodified wire interface, available fields, tool/catalogue mappings, identity control/probes, network routes, approvals, audit and execution metadata. No unsupported headers, task context or remote model dependencies. |
+| security | Threat assumptions, deterministic authority, least privilege, parser ambiguity, missing inputs, replay, concurrency, cross-run leakage, TOCTOU, stale policies, failures and secret handling. |
+| resource_fit | Offline packaging, CPU/RAM/startup and total deadline; no known incompatibility. Missing measurements become explicit acceptance tests, not fabricated results. |
+| research_license | Primary evidence, actual method/limits, baseline, exact code and weight license, artifact availability and applicability. |
+| coherence | Shared interface ownership and revisions, policy precedence, no duplicated mechanisms or silently changed user choices, affected prior reviews. |
+| acceptance_tests | Observable positive/negative cases, independent expected results, utility, fault injection, regression, reload and metrics. |
+| audit_integrity | Actual execution and explanation agree; no evaluation gaming or oracle misuse; audit scheme states modification, rehash and truncation limits. |
 
-Use keys `requirements`, `contract`, `security`, `resource_fit`, `research_license`, `coherence`, `acceptance_tests`, `audit_integrity`. All eight must be PASS for design approval. For each gate give the checked primary evidence, counterexample considered and result. UNKNOWN on mandatory evidence means revise or block; a future test is not proof of a measured result. Confirm genuine identity control succeeds, missing/forged/cross-agent probes do not execute, approver requests are all reported STEP_UP, 30-second outer deadline includes approval, post-execution withholding is not a pre-execution BLOCK, and audit scheme states rehash/truncation limits. Check required source revisions, dependency revisions and exact candidate under review; a stale review is invalid. The final review covers every REQ and objective, records revision map and proposed external test seams, and may not pass while mandatory blockers remain.
+For Ziridium, check the genuine identity control succeeds and missing/forged/cross-agent probes never execute; every approver call is reported STEP_UP; approval shares the 30-second outer deadline; post-execution withholding is not pre-execution BLOCK. Use actual source versions, not hardcoded public attacks.
+
+PASS requires all eight gates supported for this exact candidate and dependency revisions. REVISE specifies correctable defects. BLOCK states the missing evidence, contract capability or reserved decision. UNKNOWN on a mandatory design prerequisite cannot pass. A planned experiment can establish a test obligation but never counts as measured performance.
+
+## Whole-system review
+
+When the frontier ends, dispatch a fresh reviewer using [final review template](../templates/final-review.md). Check every objective and REQ-01–07, submission obligations, end-to-end data/control flow, actual scored contract, trust boundaries, shared schema revisions, decision/approval/audit consistency, failure modes, aggregate resource budget, packaging, privacy/licenses, test seams and evaluation integrity. Recompute dependency validity. Reopen affected work; one bounded global repair pass. Final PASS requires no mandatory blockers and a current verified revision map.
+
+**Done:** review evidence identifies the exact reviewed versions, verdict, residual risks, unexecuted tests and remaining decisions. Independent design review is not implementation or benchmark approval.

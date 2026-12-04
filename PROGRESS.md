@@ -4,7 +4,7 @@ Mode: `DESIGN_ONLY`
 
 Overall: `NOT_STARTED` (0/22 independently approved; 3 prior user-selected seeds; 1 proposal).
 
-Last valid checkpoint: starter + workflow audit. Next: preflight, then lowest eligible objective.
+Last valid checkpoint: starter + workflow audit + skill style refactor. Next: preflight, then lowest eligible objective.
 
 | ID | Status | Attempts | Revision | ADR | Gate | Reason / next action |
 |---|---|---:|---:|---|---|---|
@@ -43,9 +43,10 @@ Last valid checkpoint: starter + workflow audit. Next: preflight, then lowest el
 
 ## Status vocabulary
 
-`PENDING`, `PENDING_REVIEW`, `IN_PROGRESS`, `APPROVED`, `BLOCKED`, `NEEDS_REVIEW`. See skill execution protocol for eligibility, revisions, attempts and overall statuses. APPROVED is design-only. Blocked rows need evidence, owner and next action; independent work may continue. Do not mark a blocker resolved before evidence exists.
+`PENDING`, `PENDING_REVIEW`, `IN_PROGRESS`, `APPROVED`, `BLOCKED`, `NEEDS_REVIEW`. See [execution protocol](.agents/skills/objective-to-architecture/references/execution-protocol.md) for eligibility, revisions, attempts and overall states, and [documentation schema](.agents/skills/objective-to-architecture/references/documentation-schema.md) for required evidence. APPROVED is design-only. Blocked rows need evidence, owner and next action; independent work may continue. Do not mark a blocker resolved before evidence exists.
 
 ## Checkpoint journal
 
 - Starter: no broker implementation or benchmark; prior selected seeds preserved.
 - Workflow audit: ledger schema, independent evidence and recovery rules hardened. No objective research run or objective approved by this audit.
+- Style refactor: added output templates and streamlined stage-specific instructions; no objective attempt begun or approved.

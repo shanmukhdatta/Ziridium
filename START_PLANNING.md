@@ -1,3 +1,7 @@
-# Single prompt — start or resume planning
+# Start or resume Ziridium planning
 
-Run `objective-to-architecture` from `.agents/skills/objective-to-architecture/SKILL.md` for Ziridium. Follow `AGENTS.md`. Process every objective on the eligible dependency frontier using independent research, architecture integration, review and recoverable checkpoints. Use native subagents when available, verify primary sources and actual unmodified Sentinel interfaces, preserve user-selected seeds and record material user decisions/blockers without silently resolving them. Continue independent work while budget permits. Do not implement application code, modify the evaluator or push. End with the final review and accurate ledger status, or a resumable incomplete checkpoint. I will approve the consolidated design and test seams separately before implementation.
+Copy this invocation into Codex or Antigravity:
+
+> Run the objective-to-architecture skill at `.agents/skills/objective-to-architecture/SKILL.md` for Ziridium. Start or resume from the last valid checkpoint. Work the complete objective frontier, including independent research, architecture integration, verification and validated checkpoints. Continue eligible work while budget permits. Report blockers and reserved decisions; stop before application implementation.
+
+The skill defines the execution details; `AGENTS.md` defines authority. No separate instruction prompt is required.

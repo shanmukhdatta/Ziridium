@@ -1,18 +1,24 @@
 # ADR-OBJ-XX-rN — Title
 
-Status: APPROVED / SUPERSEDED (proposals live under research attempts)
-Date; objective; requirement anchors; reviewed attempt; prior revision:
+Status: APPROVED / SUPERSEDED
+Date; objective and requirement anchors; reviewed attempt; prior revision:
 
-## Context and decision drivers
+## Context
 
-## Alternatives and tradeoffs
+Decision drivers, relevant prior design and real tradeoff.
 
-## Decision and intended behavior
+## Alternatives
 
-## Interface, architecture delta and dependency revisions
+Options considered and why rejected.
 
-## Consequences, security limits, resource and failure behavior
+## Decision
 
-## Public test seams and planned acceptance evidence
+Selected behavior, mechanism and stable interfaces. Link the reviewed synthesis and architecture delta.
 
-## Research and independent review links
+## Consequences
+
+Dependency revisions, security/visibility limits, failure behavior, resource obligations and affected consumers.
+
+## Verification
+
+Independent review pointer, public test seams and planned acceptance evidence. No claim of test execution without actual evidence.

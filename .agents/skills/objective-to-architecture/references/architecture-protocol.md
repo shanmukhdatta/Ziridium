@@ -1,7 +1,22 @@
-# Architecture integration protocol
+# Architecture integration
 
-Read previous ADRs, plan, architecture and official contract. Propose one coherent incremental delta; justify a new module, dependency, model or storage engine vs reuse. Describe request/response lifecycle, schemas, trusted vs untrusted inputs, caller/callee, policy precedence, side effects, ordering and resource budgets. Consider race conditions, replay, atomic reload, tenant/run isolation, credential handling, timeout and fail-open/closed behavior, error reporting, audit causality and observed execution. Specify what cannot be known at an MCP boundary (hidden prompt, hidden reasoning, private state). Separate scored broker capabilities from optional agent integrations and demos; no new required headers, remote models or services unsupported by official evaluator. Define common typed evidence records with provenance, confidence/unknown, and reason IDs rather than duplicate scores. Preserve deterministic authority, prohibit AI from granting permissions, and ensure hard denial is not overridden by trust or approval. Plan actual acceptance tests and dependency links. Return architecture patch proposal and compatibility findings to orchestrator. Reopen downstream objectives if changes invalidate their assumptions. Do not alter canonical files yourself.
+Dispatch a fresh architect with the requirements brief, synthesis, current plan and architecture, glossary, official contract and relevant decisions. The architect proposes an incremental [architecture delta](../templates/architecture-delta.md); the orchestrator alone publishes approved changes.
 
-## Interface and seam review
+## Design the interface
 
-Return an incremental delta, not a replacement architecture. Name shared interfaces, their owners, consumers, inputs/outputs, trust/unknown status, errors, side effects, version and changed assumptions. Include positive and negative acceptance scenarios at the highest observable seam (MCP request/result + upstream effect + audit); test internal helpers only when justified. Check that all four decisions and actual upstream execution remain consistent. Resolve the 30-second outer timeout versus the kit's 60-second approver timeout: budget approval, inference and upstream work together, deny unapproved actions before dispatch and budget upstream calls; post-dispatch timeouts may leave uncertain effects, so log uncertainty and avoid blind non-idempotent retries. Distinguish runtime policy changes from catalogue reload and enforce new-agent onboarding without fixed IDs. Report which previous reviews become stale, including transitive dependencies. Keep runtime, control plane and development workflow separate.
+- Reuse existing capabilities. Justify each new module, model, dependency or service by a meaningful tradeoff.
+- Define owner, consumers, version, input/output schema, trusted source and unknown state, errors, ordering, side effects and lifecycle. Keep shared evidence records with provenance and reason IDs; avoid redundant trust scores.
+- Specify actual observable pre-call and post-call behavior, policy precedence and release restrictions. AI provides evidence, never authority. Hard denies cannot be overturned by a model, trust score or approval.
+- Preserve the unmodified Sentinel wire contract and scored boundary. Separate optional ingress/agent integrations, runtime, control plane and development workflow. No assumed access to hidden prompts, reasoning, agent variables or runner-side Gemma.
+- Allocate CPU, RAM, startup and total call budget. Include approval and upstream work within the outer deadline; see project source index for exact constraints. Before dispatch prevent unauthorized side effects; after dispatch log uncertain effects and avoid blind retries of non-idempotent actions.
+- Address race/replay, run and tenant isolation, stale policy/atomic reload, new agent onboarding, bounded state, secret minimization, audit causality and per-tool failure behavior.
+
+## Test the seam
+
+Define behavior at the highest observable boundary: MCP request/result, actual upstream effect, approval and audit record. Include positive, negative and fault scenarios with independently derived expected outcomes; specify internal tests only where the public seam cannot establish the required invariant. Check all four decisions against actual execution.
+
+## Return the delta
+
+Record component/interface changes, accepted dependency revisions, compatibility constraints, resource budget, proposed public test seams, acceptance scenarios and prior decisions that must be reopened. Preserve previous reviewed designs unless the reviewer identifies an evidence-backed conflict; use the authority rule for user-selected decisions.
+
+**Done:** a single coherent delta exists with explicit contracts, failure paths, tests and invalidation impact. No change to canonical files by the architect.

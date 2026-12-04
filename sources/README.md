@@ -8,3 +8,5 @@
 
 ## Git checkout setup
 Restore these local-only files from the original starter ZIP. If unavailable, obtain the supplied challenge PDF and original Sentinel archive from the organizers; copy the indicated documents from the extracted sandbox. Keep them unmodified. Preflight must record missing originals as blockers. Verify the extracted contract/code matches the archive, not just a copied snapshot. Do not publish agent tokens or local source files by default.
+
+During design preflight, record the verification results using the [preflight template](../.agents/skills/objective-to-architecture/templates/preflight.md). Do not treat expected hashes alone as a completed source check.

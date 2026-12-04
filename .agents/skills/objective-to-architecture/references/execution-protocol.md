@@ -1,29 +1,46 @@
-# Execution protocol — frontier, authority and recovery
+# Execution protocol
 
-## Preflight (once per run; refresh affected facts on resume)
+## Preflight
 
-Record source identity (version/hash), authoritative paths and exact contract sections, runtime limits, supported input/output fields, trust boundaries, threat skeleton, tool availability (web, native subagents, filesystem), prior decisions and unresolved issues in `research/PREFLIGHT.md`. For Ziridium verify the original PDF and archive against `sources/README.md`, then verify extracted contract/code against archive; snapshots/transcriptions are secondary. Read the actual runner and broker adapter, catalogues (do not publish token values), audit and metrics contracts. No execution of untrusted downloads. Missing/mismatched originals block claims that depend on them. Separate planning Internet access from scored runtime. If no native subagents, perform clearly labeled separate research passes but do not approve without an independent reviewer. Missing web blocks source claims not verifiable locally.
+Record the evidence needed to run this workflow in `research/PREFLIGHT.md` using [preflight template](../templates/preflight.md).
 
-## Frontier and decision tree
+- Read project instructions, the source index, registry, ledger, current plan and architecture. For Ziridium, restore and verify the supplied PDF and Sentinel archive using `sources/README.md`; compare extracted contract/code with the archive. Read broker/audit/metrics contracts, runner, broker adapter and relevant catalogues. Record exact versions, paths and sections without recording credentials.
+- Establish scored protocol, observable inputs, trust boundaries, runtime budgets and threat skeleton before individual design. The unmodified evaluator governs; summaries are pointers, not authority. Record conflicting or missing evidence.
+- Confirm actual web and native subagent availability. If web is absent, use verifiable local sources and block claims needing unavailable research. If independent dispatch is unavailable, label sequential research as such; no independent design approval. Do not run downloaded code.
+- Reconcile incomplete transactions; validate existing ledger. Refresh changed facts on resume. Source-dependent objectives remain blocked until required evidence exists; genuinely independent work may continue.
 
-`OBJECTIVES.md` related-objective links are discovery/review hints, NOT a dependency graph. For each attempt, write **hard design dependencies** (a required approved interface or decision), **preflight facts** (verified contract constraints), **soft links** (review later) and impacted objectives. Establish common wire/lifecycle constraints in preflight even if OBJ-15/21 come later. Prefer the lowest numbered eligible objective. A blocked dependency permits draft research, not approval where the design needs that unresolved interface. Break mutual design dependencies by settling a shared interface against the contract; record it as a preflight fact or a separately reviewed interface decision with stable ID and revision, then revisit dependents. Never falsely approve a circular pair. Avoid reconsidering identical blocked attempts without changed evidence or user decision. At frontier exhaustion record every remaining pending item as blocked with exact dependency or missing capability, unless stopping due to budget (leave pending). Preserve stable objective IDs.
+## Frontier
 
-**User authority:** source facts are the agent's job. Routine reversible choices within delegated scope are autonomous. A conflict with an explicit user choice (e.g. signed-only authentication), changed scope, required security invariant, unsupported contract change, material license/cost risk or final implementation authorization is user-reserved. Record options, recommendation, consequence, affected objectives and evidence. Continue independent work; do not silently choose a conflicting alternative. No questions about facts obtainable from sources. At final checkpoint present reserved decisions together.
+A **frontier** is the set of objectives whose hard design prerequisites are satisfied. Registry related-objective links are discovery hints, not hard edges.
 
-## Roles and budget
+1. Read the next objective and derive hard dependencies from verified requirements and interfaces. Record exact accepted revision dependencies, preflight facts, soft links and impacted objectives in its brief.
+2. Prefer ascending objective ID among eligible objectives. Establish common boundary/interface facts in preflight even if the corresponding objectives have later IDs. Resolve mutual design dependencies through a shared, reviewed interface or independently verified preflight fact; never approve a circular dependency.
+3. A blocked dependency permits draft research, not approval that requires that missing dependency. Recompute the frontier after every checkpoint. Do not re-run unchanged blocked/rejected work. At exhaustion, record actual blocking reasons for remaining ineligible items; if stopping for session budget, leave unprocessed items pending.
 
-Orchestrator owns status, synthesis and canonical writes. Researchers, architecture agent and reviewer are distinct fresh-context roles for each attempt, with only pointers and role-specific tasks. Subagents may write only their designated attempt reports; no recursive spawning, shared canonical edits or application changes. Wait for required reports before synthesis/review; failed/timed-out subagents are not successful. Retry a failed dispatch once if budget permits; otherwise block the affected independence/evidence gate. Start with 1/2/2–3 researchers according to complexity; use one architecture agent and one independent verification reviewer. Use up to 3 substantive proposals per review cycle (1 original + 2 revisions). Reserve and count a unique attempt before beginning its requirements/research; retries and interrupted continuation of that same attempt do not count again. Attempt IDs monotonically increase; a reopened cycle must state changed evidence and has its own bounded budget. Limit final cross-objective repair to one pass. At session budget/permission/context limit, stop after a valid checkpoint; never promise continuous AFK operation.
+## Authority
 
-## Recovery and revisions
+Discover facts from sources. Decide routine reversible engineering choices within the delegated scope. Reserve for the user changes to explicit prior choices, scope, security invariants, required constraints, material license/cost risk and final implementation permission. For a reserved decision write a brief: evidence, options, recommendation, consequences, dependent objectives. Continue independent work; present unresolved decisions together. Never silently weaken a user-selected design or the official contract.
 
-Before changing canonical files, check working-tree state; preserve unrelated edits. Write candidate reports to a unique `research/OBJ-XX/attempt-NNN/` directory. For publication, use a local `.planning/` transaction journal with prior content hashes, backups of only files being edited, candidate paths/hashes and target ledger row. Validate candidate state, write canonical files via same-filesystem replacement and update `PROGRESS.md` last. Run `python3 scripts/check_planning.py` (if supplied). If validation fails, restore only touched files if unchanged since transaction; otherwise flag concurrent edits and stop. Mark journal complete only after validation; do not delete user changes or use destructive git reset. On restart reconcile any incomplete journal first: finish only if all target contents match and validate, otherwise recover the last valid checkpoint or report conflict. Git commit/push only if authorized. The validator checks structure, not semantic correctness or real independence.
+## Roles and attempt budget
 
-Each accepted design revision is immutable evidence. Gate manifest records exact reviewed candidate/delta/ADR hashes and required dependency revisions. When a required dependency is superseded or a shared interface changes, mark affected approved rows `NEEDS_REVIEW` before continuing; include transitive dependents. Do not discard old reports. An unchanged rejected/blocked objective is not eligible again until a documented trigger changes. A later contract or source change reopens affected reviews; the previous user-selected seed remains historical evidence.
+The orchestrator selects, compares, synthesizes, verifies citations and publishes. Researcher, architect and independent reviewer roles receive focused pointer-based briefs and fresh contexts; the reviewer must not be an author. Only assigned attempt reports may be written by subagents. No recursive dispatch or concurrent canonical edits. Record actual dispatch references and wait for each required report. A timed-out/failed dispatch is not evidence; retry once if budget permits, otherwise block the affected gate.
 
-## Overall status
+Reserve a unique monotonically increasing attempt before research, using the ledger counter and `attempt-NNN` directory. Resume the same interrupted attempt without incrementing. A substantive revised proposal uses a new attempt. One proposal plus two revisions per cycle; a new cycle requires changed evidence or a user decision and a recorded reason. One global repair pass after final review. End a session at a valid checkpoint if tool/context/time/permission limits are reached; do not imply unattended background execution.
 
-- `NOT_STARTED`: initial state only.
-- `IN_PROGRESS`: active/recoverable loop.
-- `DESIGN_INCOMPLETE`: pending/review work remains, a run ended or a repair is outstanding.
-- `DESIGN_COMPLETE_WITH_BLOCKERS`: all objectives are either approved or explicitly blocked; no implementation authorization.
-- `DESIGN_READY_FOR_USER_REVIEW`: every required objective APPROVED, no required blocker, structural validator passes, fresh independent final review PASS for the current revisions. Never call this implemented. User approval is a separate gate.
+## Checkpoint and recovery
+
+Before publication inspect working-tree state and preserve unrelated edits. Stage only intended files. In local `.planning/`, journal prior hashes/backups of touched files, target hashes, attempt, gate and target ledger row. Validate the candidate, replace files on the same filesystem, update `PROGRESS.md` last, then run `python3 scripts/check_planning.py` if supplied. Mark transaction complete only after validation. On error restore only touched files if unchanged since transaction; otherwise stop and report concurrent edits.
+
+On resume, reconcile unfinished journals before dispatch: finish only if target contents match and validate; otherwise recover the last valid checkpoint or report conflict. Do not use destructive resets or erase unrelated user changes. Git commit/push requires authorization.
+
+Accepted revision evidence is immutable. A changed required dependency, shared interface, contract or source reopens affected approved objectives (including transitive dependents) as NEEDS_REVIEW. Preserve old reports and superseded decisions, remove stale active headings/approval links under documentation schema. Recompute frontier and final gate. The validator establishes structure, not source truth or real independence.
+
+## Overall states
+
+- NOT_STARTED — no objective attempt begun.
+- IN_PROGRESS — running or recoverable work.
+- DESIGN_INCOMPLETE — pending/review work remains, budget ended or repair is outstanding.
+- DESIGN_COMPLETE_WITH_BLOCKERS — all objectives approved or explicitly blocked and at least one blocked.
+- DESIGN_READY_FOR_USER_REVIEW — all required objectives APPROVED, no required blocker, validator passes and independent final review matches current revisions.
+
+READY is design-only. Separate user approval of consolidated design and test seams is mandatory before ticket generation or application code.

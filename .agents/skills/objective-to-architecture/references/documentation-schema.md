@@ -1,11 +1,38 @@
-# Documentation schema — one evidence trail
+# Documentation schema
 
-Use stable IDs from `OBJECTIVES.md`. For each attempt use `research/OBJ-XX/attempt-NNN/` (NNN is a unique monotonically increasing number): `requirements.md`, `research-01.md` through `research-03.md` as needed, `synthesis.md`, `architecture-delta.md`, `review.md`, `gate.json` (only approved attempts). Keep rejected attempts. Reports contain actual source anchors, limitations and no secrets. Use skill templates. Record preflight once at `research/PREFLIGHT.md`. A blocked attempt needs a written reason, owner and next action. In the ledger use `reason; owner: ...; next: ...` for each BLOCKED row. When a blocker is resolved, record resolution evidence in the blocker table and mark its severity `Resolved` or `Not applicable` as justified; informational entries may remain.
+One evidence trail per objective. Use stable IDs and immutable accepted revisions; store only minimized evidence and source pointers, not secret values or copied sensitive payloads.
 
-`PLAN.md`: accepted objective heading `## OBJ-XX — ...`, goal, source anchors, behavior to build, implementation decisions, inputs/outputs, dependencies, public test seams and acceptance criteria, failures/limits, decision and review links. Keep exact implementation claims separate from planned tests. Do not repeat full research reports. `ARCHITECTURE.md`: versioned shared interface/lifecycle definitions and a reviewed `## OBJ-XX — ...` delta or reference per accepted objective. `GLOSSARY.md`: domain vocabulary only; architecture and decisions live elsewhere. Update on resolved terms, not in every report.
+## Outputs
 
-`decisions/ADR-OBJ-XX-rN.md`: immutable reviewed decision record, with rationale and alternatives. If a routine objective has no costly architectural tradeoff, a short decision record at this path suffices; do not manufacture elaborate ADRs. Keep prior seeds and superseded records. Link the current revision from ledger and plan. `PROGRESS.md` is the canonical Markdown ledger: exactly one row per objective with columns `ID | Status | Attempts | Revision | ADR | Gate | Reason / next action`. Attempts is cumulative reserved substantive attempts (reserve once before requirements/research, not again on resume); Revision is current accepted positive integer or `—`. Use repo-relative plain paths (no Markdown link syntax in these two columns). On reopening preserve previous artifacts; remove the exact accepted headings from canonical docs (move to explicitly historical sections or point to old records), clear active approval links or retain them as historical, never treat as current approval. Status vocabulary and recovery in execution protocol.
+For attempt `research/OBJ-XX/attempt-NNN/` (NNN is the reserved ledger attempt):
 
-For every APPROVED row, `gate.json` is a machine-checkable evidence index, not a self-awarded approval. Example keys: `objective`, `revision` (integer), `attempt` (integer), `verdict` (`PASS`), `independent_reviewer` (nonempty actual role/run reference), `gates` (all eight named keys PASS from verification protocol), `files` (map repo-relative paths to lowercase SHA-256 for requirements, at least one research report, synthesis, architecture delta, review, current ADR), `dependencies` (map hard objective IDs to their approved integer revisions), `preflight_facts` (list of exact preflight anchors used). Hash exact reviewed bytes; evidence review must refer to same candidate. The orchestrator must verify native independence and semantic facts, which the script cannot prove. Architecture and plan are canonical summaries; validator checks objective headings, not their semantics.
+| Output | Template / authority |
+|---|---|
+| `requirements.md` | [requirements](../templates/requirements.md) |
+| `research-01.md` through `research-03.md` as needed | [research report](../templates/research-report.md) |
+| `synthesis.md` | [synthesis](../templates/synthesis.md) |
+| `architecture-delta.md` | [architecture delta](../templates/architecture-delta.md) |
+| `review.md` | [review](../templates/review.md) |
+| `gate.json` | Approval manifest below; approved attempts only |
 
-For final review write `research/FINAL_REVIEW.md` with the complete REQ coverage matrix, revisions checked, public test seams and all mandatory gates. For READY also write `research/final-gate.json` with `verdict: PASS`, `independent_reviewer`, `revisions` map of every objective to current revision, and `files` SHA-256 map for PLAN.md, ARCHITECTURE.md, OBJECTIVES.md, PROBLEM_STATEMENT.md, GLOSSARY.md (if present), PREFLIGHT.md (at its actual research path) and FINAL_REVIEW.md. Verify after any revision; no readiness on stale review. Keep reviewer PASS distinct from user approval. `python3 scripts/check_planning.py` verifies ledger/evidence structure; no actual broker tests are run by it.
+Global preflight: `research/PREFLIGHT.md`, [preflight template](../templates/preflight.md). Retain rejected attempts and blockers with reason, owner, next action. No placeholder PASS reports.
+
+## Publish an approved revision
+
+- `decisions/ADR-OBJ-XX-rN.md`: use [ADR template](../templates/adr.md). Short decision record for routine choices; elaborate only for costly, surprising tradeoffs. Preserve superseded revisions and original seeds.
+- `PLAN.md`: exactly one active `## OBJ-XX — ...` heading for each approved objective. Follow [plan section template](../templates/plan-section.md); link reports rather than duplicate.
+- `ARCHITECTURE.md`: exactly one active `## OBJ-XX — ...` heading per approved objective with accepted delta or reference, versioned shared interfaces and lifecycle. Update affected interfaces and consumers coherently.
+- `GLOSSARY.md`: update resolved domain terms only, not implementation details.
+- `PROGRESS.md`: exactly one ledger row per objective, columns `ID | Status | Attempts | Revision | ADR | Gate | Reason / next action`. Cumulative attempts reserved once per substantive attempt. Revision is current approved positive integer or `—`; ADR/Gate are plain repo-relative paths, not Markdown links. BLOCKED reason format: `reason; owner: ...; next: ...`. On reopening, move active headings to historical references (not exact active heading syntax), clear active approval links and preserve evidence. Mark blocker severity Resolved or Not applicable only with evidence; informational items may remain.
+
+Publish via execution protocol recovery rules; ledger last. Candidate reports remain outside accepted design.
+
+## Approval manifest
+
+`gate.json` indexes actual checked evidence: `objective` (ID), `revision` and `attempt` (positive integers), `verdict: PASS`, `independent_reviewer` (actual role/run reference), `gates` (all eight exact keys in verification protocol, each PASS), `files` (repo-relative path → lowercase SHA-256 of exact reviewed bytes for requirements, every required research report, synthesis, delta, review and current ADR), `dependencies` (hard objective IDs → accepted integer revisions), `preflight_facts` (nonempty exact anchors). Do not create the manifest before real independent PASS. Hash reviewed bytes, never change evidence after review. Validator checks structure; orchestrator verifies semantic truth and independence.
+
+## Final evidence
+
+Write `research/FINAL_REVIEW.md` using [final review](../templates/final-review.md). On READY only, write `research/final-gate.json`: `verdict: PASS`, `independent_reviewer`, `revisions` (all objective IDs → approved revision), `files` (repo-relative SHA-256 map for PLAN.md, ARCHITECTURE.md, OBJECTIVES.md, PROBLEM_STATEMENT.md, GLOSSARY.md if present, research/PREFLIGHT.md and research/FINAL_REVIEW.md). Any change to reviewed bytes or revisions invalidates READY.
+
+Run `python3 scripts/check_planning.py` if supplied. A structural PASS does not prove semantic correctness, subagent independence or broker behavior. User approval is separate.

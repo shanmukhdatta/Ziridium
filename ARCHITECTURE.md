@@ -1,6 +1,6 @@
 # Ziridium — Canonical architecture
 
-**Status:** Initial boundary sketch, not accepted detailed architecture. No application implementation exists in this starter.
+**Status:** Initial scored-boundary sketch; no accepted detailed architecture. See [PROGRESS.md](PROGRESS.md) for active revisions.
 
 ## Scored system context
 
@@ -26,7 +26,7 @@ Trust boundaries: agent/runtime -> broker -> upstream tools; privileged configur
 - Policy-constrained decision engine; approval and upstream forwarding; output inspection and response metadata.
 - Explanation and tamper-evident audit; validated hot reload and failure handling; performance and evaluation.
 
-These are responsibilities, not mandated separate services. Favor shared interfaces and one deployable broker unless evidence justifies more. No final language/framework/module boundaries beyond contract are locked by this sketch. Add reviewed component contracts, schemas, sequence diagrams, trust boundaries, ownership, policy precedence, concurrency/atomicity, storage/retention, resource budgets, failure paths and versioned ADR links incrementally. Maintain a single consistent architecture; do not redraw it from scratch for every objective. Each accepted objective has a `## OBJ-XX — ...` delta/reference with explicit shared interface revision, consumers, dependencies, and impacted prior approvals. Keep candidate deltas under research until accepted. Allocate a 30-second total call budget, including the approver whose kit timeout is 60 seconds; avoid dispatching writes/egress without enough budget; a timeout after dispatch does not prove a side effect was prevented. Record uncertain outcomes and prohibit blind retries of non-idempotent actions.
+These are responsibilities, not mandated separate services. Favor shared interfaces and one deployable broker unless evidence justifies more. Use the [architecture delta template](.agents/skills/objective-to-architecture/templates/architecture-delta.md) for every candidate and the [architecture protocol](.agents/skills/objective-to-architecture/references/architecture-protocol.md) for integration rules. No final language/framework/module boundaries beyond contract are locked by this sketch. Add reviewed component contracts, schemas, sequence diagrams, trust boundaries, ownership, policy precedence, concurrency/atomicity, storage/retention, resource budgets, failure paths and versioned ADR links incrementally. Maintain a single consistent architecture; do not redraw it from scratch for every objective. Each accepted objective has a `## OBJ-XX — ...` delta/reference with explicit shared interface revision, consumers, dependencies, and impacted prior approvals. Keep candidate deltas under research until accepted. Allocate a 30-second total call budget, including the approver whose kit timeout is 60 seconds; avoid dispatching writes/egress without enough budget; a timeout after dispatch does not prove a side effect was prevented. Record uncertain outcomes and prohibit blind retries of non-idempotent actions.
 
 ## Accepted architecture revisions
 

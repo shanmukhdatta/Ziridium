@@ -1,32 +1,30 @@
 # Ziridium — Consolidated implementation plan
 
-**State:** DESIGN_ONLY / not implementation-ready. Canonical approved sections are intentionally empty. Objective review is separate from user approval and implementation. Use exact `## OBJ-XX — ...` headings for accepted designs and link the active revision and gate manifest from `PROGRESS.md`. The three user-selected seeds and one proposed approach must be independently re-reviewed; they are not missing work and must not be silently replaced.
+State and active revisions: [PROGRESS.md](PROGRESS.md). This is the canonical accepted behavior, not the research scratchpad or implementation status.
 
-## Goal and success definition
+## Goal
 
-Deliver a reproducible offline inline MCP broker satisfying REQ-01–07 and the official unmodified Sentinel tests, with strong enforcement and legitimate utility. See `PROBLEM_STATEMENT.md` and `OBJECTIVES.md`.
+Deliver the reproducible offline inline MCP broker required by [REQ-01–07](PROBLEM_STATEMENT.md), with security enforcement, explainable decisions, verifiable audit and legitimate utility. The [objective register](OBJECTIVES.md) decomposes those obligations.
 
-## Prior design inputs (not accepted by the new review gate)
+## Prior design inputs (awaiting independent review)
 
-| Objective | Starting point | Design status |
+| Objective | Seed | Decision status |
 |---|---|---|
-| OBJ-01 | EDBTA: signed timestamps, nonce, Ed25519, bearer token. | User-selected; **blocking mismatch:** official runner sends only bearer credentials; evaluation uses unmodified release. See seed, contract and BLOCK-001. |
-| OBJ-02 | PDIFC: catalogue + content inspection + confidentiality/integrity lattice + observable provenance. | User-selected; re-review detection, uncertain flow, CPU, unknown resources. |
-| OBJ-03 | CALPE: task-aware ABAC, OPA/Rego, YAML, default deny, approved step-up. | User-selected; re-review trusted task visibility, hot reload, OPA and approval semantics. |
-| OBJ-04 | CAPIG: proposed PIGuard, structural and action consistency signals. | Not selected; benchmark candidates and distinguish prompt input vs tool effects. See seed note. |
+| OBJ-01 | EDBTA — bearer + signed freshness and proof of possession | User-selected; BLOCK-001 |
+| OBJ-02 | PDIFC — catalogue, content, confidentiality/integrity and observable provenance | User-selected |
+| OBJ-03 | CALPE — task-aware ABAC, OPA/Rego and YAML | User-selected |
+| OBJ-04 | CAPIG — candidate guardrail with structural and action-consistency signals | Proposal only; BLOCK-002/003 |
+
+Read the [original design seeds](decisions/seed/) when those objectives are selected. Re-review, preserve prior user commitments and record conflicts under the skill's authority rule.
 
 ## Approved objective designs
 
-<!-- Orchestrator inserts reviewed sections in stable OBJ order. Each must link its ADR, research, verification report, interfaces, proposed public test seams, acceptance scenarios and limitations. Do not copy speculative findings here as approved. -->
-
-## Shared interfaces and components
-
-<!-- Populate during architecture integration; synchronize with ARCHITECTURE.md. -->
+<!-- Initially empty. For each accepted revision use the skill templates/plan-section.md; exact H2 heading and active links are checked by the validator. -->
 
 ## Cross-objective requirements and acceptance matrix
 
-<!-- Map REQ IDs to objective sections, vertical slices (later), official and independent tests, expected measurable outcomes and evidence. -->
+<!-- During integration, map each official requirement to accepted objectives, public test seams, expected outcomes, resource targets and planned evidence. Record gaps honestly. -->
 
-## Implementation sequencing (later)
+## Handoff
 
-After separate user approval of design and test seams: inspect installed skills (current upstream uses `to-spec`, `to-tickets`, `implement-spec`, `tdd`; older versions differ) -> dependency-aware vertical slices approved by user -> one human-reviewed tracer bullet -> bounded TDD implementation -> independent code review -> official replay/live and audit tests. Do not create or implement tickets before final design gate unless explicitly asked.
+Shared interfaces live in [ARCHITECTURE.md](ARCHITECTURE.md). The final review is the design exit gate, followed by user approval. Implementation workflow: see [issues/README.md](issues/README.md).

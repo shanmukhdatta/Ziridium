@@ -1,3 +1,3 @@
 # Decision records
 
-`seed/` is read-only prior discussion. Approved current decisions use `ADR-OBJ-XX-rN.md`; preserve superseded revisions, use shorter records for routine choices and detailed ADRs for consequential tradeoffs. Candidate/rejected proposals stay under research attempts. The active revision is recorded in `PROGRESS.md`. No newly reviewed objective ADR exists at initialization.
+`seed/` contains immutable prior discussion. Accepted decisions use `ADR-OBJ-XX-rN.md` and the [ADR template](../.agents/skills/objective-to-architecture/templates/adr.md). Write concise records for routine choices and detailed records for costly tradeoffs. Retain superseded revisions; active revisions are in [PROGRESS.md](../PROGRESS.md). Candidates and rejected designs stay under research attempts.

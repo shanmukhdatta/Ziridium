@@ -1,50 +1,52 @@
 ---
 name: objective-to-architecture
-description: Research and integrate project objectives into a verified architecture and implementation plan. Use when asked to plan, research, review or resume the objective-by-objective design loop; not for coding features.
+description: Run Ziridium's objective-by-objective research, architecture, and independent design-review loop. Use for an explicit request to start or resume design planning, not for implementation.
 ---
 
 # Objective to architecture
 
-**Goal:** finish one coherent, evidence-backed design that an implementer can build from, with all required objectives reviewed or explicitly blocked. Work the dependency frontier, not a checklist of independent architectures. Only the orchestrator publishes canonical state. No application code in this phase.
+Turn the objective register into **one implementable design**, not 22 isolated solutions. Work the frontier, use fresh-context subagents, and checkpoint every objective. The orchestrator is the single canonical writer. Design approval is not implementation approval.
 
 ## 1. Preflight
 
-Read `AGENTS.md`, `OBJECTIVES.md`, `PROGRESS.md`, `PROBLEM_STATEMENT.md`, `PLAN.md`, `ARCHITECTURE.md` and `GLOSSARY.md` if present. Follow [execution protocol](references/execution-protocol.md) for source restoration, capabilities, dependency frontier, recovery, decision authority and budgets. Inspect actual required source files and record exact version/locations. Use fresh native subagents if supported. Verify actual web access; do not substitute memory for source research.
+Read the project's `AGENTS.md`, source index, objective register, ledger, plan, architecture and glossary. Follow [execution protocol](references/execution-protocol.md#preflight). Establish actual source versions, scored boundary, threat skeleton, available tools, decision authority and current blockers. Use the [preflight template](templates/preflight.md).
 
-**Done when:** `research/PREFLIGHT.md` records verified sources, contract constraints, boundary/threat skeleton, capabilities and blockers, and the existing ledger passes the structural validator (if supplied by the project). If mandatory sources are missing, mark the affected work blocked; continue only genuinely independent work. No claim of independent review if native separation is unavailable.
+**Done:** `research/PREFLIGHT.md` identifies verified facts, missing inputs and available capabilities; existing ledger validates. Block work whose mandatory evidence is missing.
 
-## 2. Select one eligible objective
+## 2. Take the frontier
 
-Read its registry row, existing seed (if any), relevant approved ADRs/interfaces and open blockers. Use dependency rules in the execution protocol; prefer ascending objective ID among eligible work. Write an objective-specific requirements brief with exact source anchors, visible inputs, expected outputs, hard dependencies, affected shared seams, negative cases and user-reserved decisions. Record a unique attempt before dispatch. An objective already approved against current evidence is not eligible.
+Apply [frontier rules](references/execution-protocol.md#frontier). Take the lowest-numbered eligible objective; inspect its official requirement, actual Sandbox interface, relevant design seeds and accepted dependencies. Reserve an attempt. Write its brief using [requirements template](templates/requirements.md). Investigate facts instead of asking the user for facts.
 
-**Done when:** the requirements brief identifies each mandatory obligation and its testable acceptance condition, or explicitly records the missing fact. No unsupported requirement is silently assumed.
+**Done:** every obligation has a source anchor, observable behavior and acceptance condition, or an explicit missing-fact blocker. Hard dependencies, soft links and reserved decisions are named.
 
-## 3. Research independently
+## 3. Research
 
-Follow [research protocol](references/research-protocol.md). Assign 1 researcher for a straightforward objective, 2 for moderate design tradeoffs, 2–3 for critical security or complex ML objectives. Use independent fresh contexts, distinct questions and pointers to the same requirements. Do not feed one researcher's recommendation to another. Each returns one report; parallelize research when supported. Orchestrator verifies pivotal claims against original sources and compares simple baseline, candidate and rejected alternatives.
+Use [research protocol](references/research-protocol.md). Dispatch 1–3 independent researchers with distinct questions, fresh context and unique report paths. Parallelize independent research; wait for evidence, not agreement. Reopen decisive sources yourself. Select one methodology using [synthesis template](templates/synthesis.md), including a simple baseline, rejected alternatives and what to adapt.
 
-**Done when:** required reports exist, pivotal claims have verified evidence, alternatives have explicit feasibility/license/security comparisons, and every missing fact is a test obligation or blocker. Do not choose a model just because it is newer or a paper reports high accuracy.
+**Done:** each required report exists; decisive claims, licenses and constraints are checked; unresolved feasibility is a test obligation or blocker. No invented results.
 
-## 4. Integrate the design
+## 4. Integrate
 
-Dispatch a fresh architecture agent with pointers to the requirements, research reports, current plan/architecture, glossary and relevant ADRs. Follow [architecture protocol](references/architecture-protocol.md). Main agent synthesizes exactly one recommended design with shared interfaces, policy/failure semantics, resource budget, externally observable acceptance tests and explicit limits. Resolve routine tradeoffs; reserve material user decisions for a decision-ready brief. Record the candidate and architecture delta before review. Prefer reuse and a narrow high-level test seam over speculative modules.
+Dispatch a fresh architecture agent with pointers to the brief, synthesis, current architecture, glossary and relevant decisions. Follow [architecture protocol](references/architecture-protocol.md). Integrate one incremental delta using the [architecture template](templates/architecture-delta.md). Prefer shared capabilities and public test seams. Resolve delegated choices; surface material decisions using the authority rule.
 
-**Done when:** a concrete proposal and delta exist; every affected interface has an owner and contract, upstream/downstream effects and dependency revisions are named, and changes to earlier designs are explicit. No unapproved candidate appears as accepted architecture.
+**Done:** inputs, outputs, ownership, dependencies, execution and failure semantics, budget, acceptance scenarios and invalidated prior decisions are explicit. Candidate stays outside canonical accepted design.
 
-## 5. Independently verify
+## 5. Review
 
-Dispatch a fresh reviewer who did not author the candidate. Follow [verification protocol](references/verification-protocol.md). Supply pointers to the exact candidate/delta and source evidence, not a request for endorsement. Reviewer independently checks the primary sources, security, contract, failure semantics, license and acceptance tests. Record PASS, REVISE or BLOCK with evidence for every gate. A PASS is a design judgment, never a benchmark claim. Changed candidate or dependency revisions require new review.
+Dispatch a fresh reviewer who did not author the proposal. Apply [verification protocol](references/verification-protocol.md). Give pointers to the exact candidate and delta, not an endorsement request. Require PASS, REVISE or BLOCK against all mandatory gates.
 
-**Done when:** the review names the exact attempt and verdict, all mandatory gates are evidenced PASS for approval, or concrete defects/blockers have been recorded. Revise at most twice after first proposal per cycle. No override of failed gates.
+**Done:** independent evidence and counterexamples support every gate. Changed candidate requires a fresh review. Revise within the attempt budget; block unresolved defects. A failed or unknown mandatory gate never becomes PASS by consensus.
 
-## 6. Checkpoint and continue
+## 6. Checkpoint
 
-Follow [documentation schema](references/documentation-schema.md) and execution protocol. Save every attempt, including rejected work. For a PASS, publish reviewed plan section, architecture delta, decision record, gate manifest and glossary changes as applicable; update progress last. For a block, record evidence, owner, next action and dependencies; do not publish an approved design. Validate checkpoint, recover partial writes before resuming, and reopen downstream approvals whose dependency revision changed. Continue with another eligible objective while budget permits. Report real progress from repository state, not conversation memory.
+Use [documentation schema](references/documentation-schema.md) and [recovery rules](references/execution-protocol.md#checkpoint-and-recovery). Retain every attempt. Publish approved design, architecture delta, decision record and evidence manifest together; ledger last. Invalidate affected downstream approvals. For blocked work, record evidence, owner and next action. Validate; take the next eligible objective.
 
-**Done when:** ledger, reports and canonical documents agree and validation passes; or an accurate incomplete checkpoint exists. Never count a partial write as completion.
+**Done:** canonical records and evidence agree, or the last valid checkpoint is recoverable. Continue while a frontier and execution budget remain.
 
-## 7. Final review and stop
+## 7. Finish
 
-When no objective is eligible, use the verification protocol for a fresh whole-system review and the documentation schema for the final evidence record. Resolve correctable cross-objective defects in at most one global repair pass; report remaining blockers. The full goal is covered only when all required objectives and submission requirements are mapped to verified design evidence and tests, every hard dependency is resolved, and final review passes. If tools/budget end, preserve a resumable checkpoint instead of simulating completion.
+Apply the [final review gate](references/verification-protocol.md#whole-system-review) and [final review template](templates/final-review.md). Run a fresh cross-objective review; allow one bounded global repair pass. Report exact counts, blockers, reserved decisions, proposed test seams and next action using the [overall states](references/execution-protocol.md#overall-states).
 
-Return counts, approved decisions, remaining blockers, source/contract limitations, proposed test seams and next action. Use the overall status rules in the execution protocol. Stop before application implementation. The user must approve the consolidated design and test seams before the implementation phase (inspect installed downstream skills and use `to-spec` / `to-tickets` or their available equivalents). This is a portable instruction workflow, not a deterministic scheduler or guarantee of uninterrupted execution.
+**Done:** every objective is independently approved or explicitly blocked, or an honest incomplete checkpoint records why the run stopped. READY requires all mandatory gates and a current final review. Stop before code or ticket generation. The user approves the consolidated design and test seams before the next phase.
+
+This skill is an instruction workflow, not a scheduler. Actual tool availability, independent review and checkpoint validation determine progress.
